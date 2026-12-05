@@ -8,15 +8,16 @@ package Info;
 public class User
 {
     // 인스턴스 변수 - 다음의 예제를 사용자에 맞게 변경하세요.
-    private int x;
+    private String userID;
+    private String name;
 
     /**
      * User 클래스의 객체 생성자
      */
-    public User()
+    public User(String userID, String name)
     {
-        // 인스턴스 변수 초기화
-        x = 0;
+        this.userID = userID;
+        this.name = name;
     }
 
     /**
@@ -25,9 +26,9 @@ public class User
      * @param  y  메소드의 샘플 파라미터
      * @return    x 더하기 y의 결과값을 반환
      */
-    public int sampleMethod(int y)
+    public int getLoanCount()
     {
         // 여기에 코드를 작성하세요.
-        return x + y;
+        return 1;
     }
 }
