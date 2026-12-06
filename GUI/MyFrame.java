@@ -20,7 +20,8 @@ public class MyFrame extends JFrame
         this.lib = lib; 
         this.setTitle("NewLibMS"); 
         this.setSize(290,400);  
-        setDefaultCloseOperation(EXIT_ON_CLOSE); 
+        setDefaultCloseOperation(EXIT_ON_CLOSE);  
+        setVisible(true);
         
         
     }
