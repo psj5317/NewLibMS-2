@@ -85,7 +85,7 @@ public class NewLibMS
      * @param  y  메소드의 샘플 파라미터
      * @return    x 와 y의 합
      */
-    public Book returnBook()
+    public void returnBook(String bookID)
     {
       
     }

@@ -7,9 +7,11 @@ package Info;
  */
 public class User
 {
-    // 인스턴스 변수 - 다음의 예제를 사용자에 맞게 변경하세요.
+    
     private String userID;
-    private String name;
+    private String name; 
+    private int loanCount; 
+    private final int MAX_LOAN = 3; //최대 대출 건수 
 
     /**
      * User 클래스의 객체 생성자
@@ -17,7 +19,8 @@ public class User
     public User(String userID, String name)
     {
         this.userID = userID;
-        this.name = name;
+        this.name = name;   
+
     }
 
     /**
@@ -27,8 +30,20 @@ public class User
      * @return    x 더하기 y의 결과값을 반환
      */
     public int getLoanCount()
+    {  
+        return loanCount;
+
+    } 
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public String toString()
     {
-        // 여기에 코드를 작성하세요.
-        return 1;
+       return userID + "(" + name + ")";
     }
+
 }
