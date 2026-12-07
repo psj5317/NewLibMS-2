@@ -37,10 +37,10 @@ public class LoanPanel extends JPanel implements ActionListener
         topPanel.add(backButton);
         add(topPanel, BorderLayout.NORTH);
 
-        // 2. 중앙: 3행 구조 (1행: 학번 + 현재대출권수 / 2행: 책번호 / 3행: 입력 + 대출 버튼)
+        
         JPanel centerPanel = new JPanel(new GridLayout(3, 1, 10, 12));
 
-        // [1행] 왼쪽: 학번 입력칸 + "학번" 라벨 / 오른쪽: "현재 대출권수:" + "0 / 3"
+        
         JPanel row1 = new JPanel(new GridLayout(1, 2, 10, 0));
         
         JPanel userIdPanel = new JPanel(new BorderLayout(5, 0));
@@ -57,7 +57,7 @@ public class LoanPanel extends JPanel implements ActionListener
         row1.add(userIdPanel);
         row1.add(countPanel);
 
-        // [2행] 왼쪽: 책번호 입력칸 + "책번호" 라벨 / 오른쪽: 빈 공간
+        
         JPanel row2 = new JPanel(new GridLayout(1, 2, 10, 0));
         
         JPanel bookIdPanel = new JPanel(new BorderLayout(5, 0));
@@ -69,7 +69,7 @@ public class LoanPanel extends JPanel implements ActionListener
         row2.add(bookIdPanel);
         row2.add(new JLabel("")); // 오른쪽 여백 맞춤
 
-        // [3행] [입력] 버튼 + [대출] 버튼
+      
         JPanel row3 = new JPanel(new GridLayout(1, 2, 10, 0));
         checkButton = new JButton("입력");
         loanButton = new JButton("대출");
@@ -84,7 +84,7 @@ public class LoanPanel extends JPanel implements ActionListener
         centerPanel.add(row3);
         add(centerPanel, BorderLayout.CENTER);
 
-        // 3. 하단: 책 정보 표시 영역
+       
         bookInfoArea = new JTextArea(3, 20);
         bookInfoArea.setText("입력 클릭 시 책정보 표시");
         bookInfoArea.setEditable(false);
