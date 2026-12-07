@@ -1,6 +1,5 @@
 package Info;
-
-
+import java.time.LocalDate;
 /**
  * Loan 클래스의 설명을 작성하세요.
  *
@@ -34,7 +33,7 @@ public class Loan
      */
     public User getBorrower()
     {
-        // 여기에 코드를 작성하세요.
+        
         return " ";
     }
     
@@ -46,7 +45,7 @@ public class Loan
      */
     public void completeReturn()
     {
-        // 여기에 코드를 작성하세요.
+        
         
     }
 }
