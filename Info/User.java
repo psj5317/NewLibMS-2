@@ -20,7 +20,7 @@ public class User
     {
         this.userID = userID;
         this.name = name;   
-
+        
     }
 
     /**
@@ -40,7 +40,7 @@ public class User
      *
      * @param  y  메소드의 샘플 파라미터
      * @return    x 와 y의 합
-     */
+     */ 
     public String toString()
     {
        return userID + "(" + name + ")";
