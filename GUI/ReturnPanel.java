@@ -1,35 +1,58 @@
 package GUI;
+
 import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import App.NewLibMS;
 
 /**
- * ReturnPanel 클래스의 설명을 작성하세요.
+ * 반납 패널에 대한 필드와 메소드가 정의되어 있는 클래스
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2023320012 강성하,2023320,2022320,2022320)
+ * @version (2026/12/08)
  */
 public class ReturnPanel extends JPanel implements ActionListener
 {
-    // 인스턴스 변수 - 다음의 예제를 사용자에 맞게 변경하세요.
-    private int x;
+    private MyFrame frame;       
 
+    private JTextField bookIDField;
+    private JButton returnButton;
+    private JButton menuButton;
+    private JLabel resultLabel;
     /**
      * ReturnPanel 클래스의 객체 생성자
      */
-    public ReturnPanel()
+    public ReturnPanel(MyFrame frame, NewLibMS lib)
     {
-        // 인스턴스 변수 초기화
-        x = 0;
+        this.frame = frame;
+        this.lib = lib;
+
+        setLayout(new GridLayout(4, 1, 10, 10));
+
+        bookIDField = new JTextField();
+        returnButton = new JButton("반납");
+        menuButton = new JButton("메뉴로");
+        resultLabel = new JLabel("", SwingConstants.CENTER);
+
+        add(new JLabel("반납할 도서 ID"));
+        add(bookIDField);
+        add(returnButton);
+        add(resultLabel);
+        add(menuButton);
+
+        returnButton.addActionListener(this);
+        menuButton.addActionListener(this);
     }
 
-    /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
-     */
-    public int sampleMethod(int y)
+    public void actionPerformed(ActionEvent e)
     {
-        // 여기에 코드를 작성하세요.
-        return x + y;
+        if (e.getSource() == returnButton) {
+            String id = bookIDField.getText();
+            resultLabel.setText(lib.returnBook(id));
+            bookIDField.setText("");
+        } else if (e.getSource() == menuButton) {
+            resultLabel.setText("");
+            frame.showMenuPanel();
+        }
     }
 }

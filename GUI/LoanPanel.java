@@ -1,105 +1,84 @@
 package GUI;
-import javax.swing.*;
-import java.awt.event.ActionListener;
-import java.awt.*;
+import javax.swing.*; 
+import java.awt.*; 
+import java.awt.event.*;
+import App.NewLibMS;
 
 /**
- * LoanPanel 클래스의 설명을 작성하세요.
+ * 대출 패널에 대한 필드와 메소드가 정의되어 있는 클래스
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2023320012 강성하,2023320,2022320,2022320)
+ * @version (2026/12/08)
  */
 public class LoanPanel extends JPanel implements ActionListener
 {
-    private JTextField userIDField; 
-    private JTextField bookIDField;  
-    
-    private JButton backButton;  
-    private JButton checkButton; 
-    private JButton loanButton; 
-    
-    private JLabel loanCountLabel; 
-    private JTextArea bookInfoArea;
-    
+    private NewLibMS lib;
+    private JTextField userIDField;
+    private JTextField bookIDField;
+    private JLabel countLabel;
+    private JButton loanButton;
+    private JLabel infoLabel;
 
     /**
      * LoanPanel 클래스의 객체 생성자
      */
-    public LoanPanel(MyFrame frame,NewLibMS libMS){ 
-        this.frame = frame; 
-        this.libMS = libMS; 
-        setLayout(new BorderLayout(10,10)); 
-        
-        // 1. 상단: [뒤로] 버튼
-        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-        backButton = new JButton("뒤로");
-        backButton.addActionListener(this);
-        topPanel.add(backButton);
-        add(topPanel, BorderLayout.NORTH);
+    public LoanPanel(NewLibMS lib){
+        this.lib = lib;
 
-        
-        JPanel centerPanel = new JPanel(new GridLayout(3, 1, 10, 12));
-
-        
-        JPanel row1 = new JPanel(new GridLayout(1, 2, 10, 0));
-        
-        JPanel userIdPanel = new JPanel(new BorderLayout(5, 0));
-        userIDField = new JTextField(); 
-        JPanel userIdPanel = new JPanel(new BorderLayout(5, 0));
-        userIDPanel.add(userIDField, BorderLayout.CENTER);
-        userIDPanel.add(new JLabel("학번"), BorderLayout.EAST);
-
-        JPanel countPanel = new JPanel(new GridLayout(2, 1));
-        countPanel.add(new JLabel("현재 대출권수:", SwingConstants.CENTER));
-        loanCountLabel = new JLabel("0 / 3", SwingConstants.CENTER);
-        countPanel.add(loanCountLabel);
-
-        row1.add(userIdPanel);
-        row1.add(countPanel);
-
-        
-        JPanel row2 = new JPanel(new GridLayout(1, 2, 10, 0));
-        
-        JPanel bookIdPanel = new JPanel(new BorderLayout(5, 0));
-        bookIDField = new JTextField(); 
-        JPanel bookIdPanel = new JPanel(new BorderLayout(5, 0));
-        bookIDPanel.add(bookIDField, BorderLayout.CENTER);
-        bookIDPanel.add(new JLabel("책번호"), BorderLayout.EAST);
-
-        row2.add(bookIdPanel);
-        row2.add(new JLabel("")); // 오른쪽 여백 맞춤
-
-      
-        JPanel row3 = new JPanel(new GridLayout(1, 2, 10, 0));
-        checkButton = new JButton("입력");
+        setLayout(new GridLayout(2, 1, 10, 10));
+        userIDField = new JTextField();
+        bookIDField = new JTextField();
+        countLabel = new JLabel("대출건수 -/3");
         loanButton = new JButton("대출");
-        checkButton.addActionListener(this);
+        infoLabel = new JLabel("");
+
+        JPanel inputPanel = new JPanel(new GridLayout(3, 3, 10, 10));
+        inputPanel.add(userIDField);
+        inputPanel.add(new JLabel("학번"));
+        inputPanel.add(countLabel);
+        inputPanel.add(bookIDField);
+        inputPanel.add(new JLabel("책번호"));
+        inputPanel.add(new JLabel(""));
+        inputPanel.add(new JLabel(""));
+        inputPanel.add(new JLabel(""));
+        inputPanel.add(loanButton);
+
+        add(inputPanel);
+        add(infoLabel);
+
+        userIDField.addActionListener(this);
+        bookIDField.addActionListener(this);
         loanButton.addActionListener(this);
-
-        row3.add(checkButton);
-        row3.add(loanButton);
-
-        centerPanel.add(row1);
-        centerPanel.add(row2);
-        centerPanel.add(row3);
-        add(centerPanel, BorderLayout.CENTER);
-
-       
-        bookInfoArea = new JTextArea(3, 20);
-        bookInfoArea.setText("입력 클릭 시 책정보 표시");
-        bookInfoArea.setEditable(false);
-        add(bookInfoArea, BorderLayout.SOUTH);
-        
     }
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * 화면이 열릴 때 입력칸과 표시 내용을 비우는 메소드
      */
-    public void actionPerformed(ActionEvent e)
-    {
-        
+    public void reset(){
+        userIDField.setText("");
+        bookIDField.setText("");
+        countLabel.setText("대출건수 -/3");
+        infoLabel.setText("");
+    }
+
+    /**
+     * action이벤트가 발생했을때 동작을 정의하는 ActionListener 인터페이스의 추상메소드
+     * 
+     *
+     * @param  e:이벤트가 발생했을때 생성되는 ActionEvent타입의 이벤트 객체
+     * 
+     */
+    public void actionPerformed(ActionEvent e){
+        if(e.getSource() == userIDField){
+            countLabel.setText(lib.getUserLoanInfo(userIDField.getText()));
+        } else if(e.getSource() == bookIDField){
+            infoLabel.setText(lib.getBookInfo(bookIDField.getText()));
+        } else if(e.getSource() == loanButton){
+            String bookID = bookIDField.getText();
+            String userID = userIDField.getText();
+            infoLabel.setText(lib.borrowBook(bookID, userID));
+            countLabel.setText(lib.getUserLoanInfo(userID));
+            bookIDField.setText("");
+        }
     }
 }

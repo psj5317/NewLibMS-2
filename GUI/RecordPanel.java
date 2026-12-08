@@ -1,5 +1,8 @@
 package GUI;
-import javax.swing.*;
+import javax.swing.*; 
+import java.awt.*; 
+import java.awt.event.*;
+import App.NewLibMS;
 
 /**
  * RecordPanel 클래스의 설명을 작성하세요.
