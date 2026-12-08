@@ -1,6 +1,6 @@
 package GUI;
 import javax.swing.*; 
-
+import App.NewLibMS;
 import java.awt.*; 
 import java.awt.event.*;
 
@@ -25,12 +25,15 @@ public class MyFrame extends JFrame implements ActionListener //리스너 겸용
     private LoanPanel loanPanel;
     private RegisterPanel registerPanel;
     private LoanViewPanel loanViewPanel;
-    private RecordPanel recordPanel;
+    private RecordPanel recordPanel; 
+    private ReturnPanel returnPanel;  
+    
+    private NewLibMS lib = new NewLibMS();
 
     /**
      * MyFrame 클래스의 객체 생성자
      */
-    public MyFrame()
+    public MyFrame(NewLibMS lib)
     {
         this.setTitle("NewLibMS"); 
         this.setSize(290,400);  
@@ -56,10 +59,7 @@ public class MyFrame extends JFrame implements ActionListener //리스너 겸용
         menuPanel.add(RecordButton);  
         cards = new CardLayout();
         cardPanel = new JPanel(cards);   
-
-        this.add(cardPanel); 
-        this.setVisible(true);
-
+        
         cardPanel.add(menuPanel,"menu");//카드패널에 각 패널 부착 
         cardPanel.add(loanPanel,"loan");  
         cardPanel.add(returnPanel,"return");
@@ -71,7 +71,10 @@ public class MyFrame extends JFrame implements ActionListener //리스너 겸용
         ReturnButton.addActionListener(this);
         RegisterButton.addActionListener(this);
         LoanViewButton.addActionListener(this);
-        RecordButton.addActionListener(this);
+        RecordButton.addActionListener(this); 
+        
+        this.add(cardPanel); 
+        this.setVisible(true);
     }
 
     /**
