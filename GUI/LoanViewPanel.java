@@ -1,58 +1,106 @@
-package GUI; 
-import javax.swing.*; 
-import java.awt.*; 
+package GUI;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.*;
 import App.NewLibMS;
 
-
 /**
- * LoanViewPanel 클래스의 설명을 작성하세요.
+ * 대출 가능한 도서와 대출 중인 도서 목록을 보여주는 패널
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (202230228 이지헌)
+ * @version (2026.12.09)
  */
-public class LoanViewPanel
+public class LoanViewPanel extends JPanel implements ActionListener
 {
-    private NewLibMS lib; 
-    private JButton forLoanButton; 
-    private JButton onLoanButton; 
+    private MyFrame myFrame;
+    private NewLibMS lib;
+    private JButton forLoanButton;
+    private JButton onLoanButton;
+    private JButton backButton;
+    private JPanel listPanel;
+    private JLabel titleLabel;
     private JTextArea listArea;
 
     /**
-     * LoanViewPanel 클래스의 객체 생성자
+     * LoanViewPanel 클래스의 객체 생성자.
+     *
+     * @param  myFrame  화면을 전환하는 프레임
+     * @param  lib      도서 목록을 조회하는 도서관 관리 시스템
      */
-    public LoanViewPanel(NewLibMS lib)
+    public LoanViewPanel(MyFrame myFrame, NewLibMS lib)
     {
-        this.lib = lib; 
-        
-        setLayout(new GridLayout(2, 1, 10, 10));
-        forLoanButton = new JButton("대출 가능 도서");
-        onLoanButton = new JButton("대출 중 도서");
+        this.myFrame = myFrame;
+        this.lib = lib;
+
+        Color panelColor = new Color(198, 198, 198);
+        Color buttonColor = new Color(198, 209, 231);
+        setLayout(null);
+        setBackground(panelColor);
+
+        forLoanButton = new JButton("대출 가능 도서 목록");
+        forLoanButton.setBounds(66, 165, 196, 99);
+        forLoanButton.setBackground(buttonColor);
+        add(forLoanButton);
+
+        onLoanButton = new JButton("대출 중인 도서 목록");
+        onLoanButton.setBounds(306, 165, 196, 99);
+        onLoanButton.setBackground(buttonColor);
+        add(onLoanButton);
+
+        listPanel = new JPanel();
+        listPanel.setLayout(null);
+        listPanel.setBackground(panelColor);
+
+        backButton = new JButton("뒤로");
+        backButton.setBounds(18, 12, 56, 34);
+        backButton.setBackground(Color.LIGHT_GRAY);
+        listPanel.add(backButton);
+
+        titleLabel = new JLabel("");
+        titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        titleLabel.setBounds(16, 60, 540, 27);
+        listPanel.add(titleLabel);
+
         listArea = new JTextArea();
+        listArea.setBackground(panelColor);
         listArea.setEditable(false);
 
-        JPanel buttonPanel = new JPanel(new GridLayout(1, 2, 10, 10));
-        buttonPanel.add(forLoanButton);
-        buttonPanel.add(onLoanButton);
-
-        add(buttonPanel);
-        add(new JScrollPane(listArea));
+        listArea.setLineWrap(true);
+        JScrollPane scrollPane = new JScrollPane(listArea);
+        scrollPane.setBounds(16, 94, 540, 337);
+        listPanel.add(scrollPane);
 
         forLoanButton.addActionListener(this);
         onLoanButton.addActionListener(this);
+        backButton.addActionListener(this);
     }
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
+     * 선택한 도서 목록을 표시하거나 목록 선택 화면으로 돌아간다.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * @param  e  버튼을 눌렀을 때 발생하는 이벤트 객체
      */
-    public void actionPerformed(ActionEvent e){ 
-             if(e.getSource() == forLoanButton){
+    public void actionPerformed(ActionEvent e)
+    {
+        Object src = e.getSource();
+
+        if (src == backButton) {
+            // PBL GUI/MyFrame.java: 대출현황조회 화면을 여는 기존 메소드
+            myFrame.showLoanViewPanel();
+            return;
+        }
+
+        if (src == forLoanButton) {
+            titleLabel.setText("=== 대출 가능한 도서 목록 ===");
             listArea.setText(lib.displayBooksForLoan());
-        } else if(e.getSource() == onLoanButton){
+        } else if (src == onLoanButton) {
+            titleLabel.setText("=== 대출 중인 도서 목록 ===");
             listArea.setText(lib.displayBooksOnLoan());
         }
+
+        myFrame.setVisible(false);
+        myFrame.setContentPane(listPanel);
+        myFrame.setVisible(true);
     }
 }

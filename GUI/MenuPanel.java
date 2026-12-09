@@ -1,71 +1,94 @@
 package GUI;
+
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
+import java.awt.event.*;
 
 /**
- * MenuPanel 클래스의 설명을 작성하세요.
+ * 도서관 관리 시스템의 첫 화면을 구성하는 클래스
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (202230228 이지헌)
+ * @version (2026.12.09)
  */
-public class MenuPanel
+public class MenuPanel extends JPanel implements ActionListener
 {
-    private JButton BorrowButton;
-    private JButton ReturnButton;
-    private JButton RegisterButton;
-    private JButton LoanViewButton;
-    private JButton RecordButton;
+    private MyFrame myFrame;
+
+    private JButton borrowButton;
+    private JButton returnButton;
+    private JButton registerButton;
+    private JButton extendButton;
+    private JButton loanViewButton;
+    private JButton recordButton;
 
     /**
-     * MenuPanel 클래스의 객체 생성자
+     * MenuPanel 클래스의 객체 생성자.
+     *
+     * @param  myFrame  화면 전환을 관리하는 프레임
      */
-    public MenuPanel(MyFrame myFrame){       
-        this.frame = frame; 
-        
-        setLayout(new GridLayout(3,2,15,15));   
-        
-        BorrowButton = new JButton("대출"); //버튼 객체 생성 
-        ReturnButton  = new JButton("반납");
-        RegisterButton  = new JButton("등록");
-        LoanViewButton  = new JButton("대출현황 조회");
-        RecordButton  = new JButton("기록"); 
+    public MenuPanel(MyFrame myFrame)
+    {
+        this.myFrame = myFrame;
 
-        add(BorrowButton); //메뉴 패널에 각 버튼 부착 
-        add(new JLabel(""));
-        add(ReturnButton); 
-        add(RegisterButton); 
-        add(LoanViewButton); 
-        add(RecordButton);  
+        setLayout(null);
 
-        BorrowButton.addActionListener(this);
-        ReturnButton.addActionListener(this);
-        RegisterButton.addActionListener(this);
-        LoanViewButton.addActionListener(this);
-        RecordButton.addActionListener(this); 
-        
-        
-        
+        setBackground(new Color(198, 198, 198));
+
+        borrowButton = new JButton("대출");
+        returnButton = new JButton("반납");
+        registerButton = new JButton("등록");
+        extendButton = new JButton("대출 연장");
+        loanViewButton = new JButton("대출현황조회");
+        recordButton = new JButton("기록");
+
+        borrowButton.setBounds(66, 33, 196, 99);
+        returnButton.setBounds(306, 33, 196, 99);
+
+        registerButton.setBounds(66, 171, 196, 99);
+        extendButton.setBounds(306, 171, 196, 99);
+
+        loanViewButton.setBounds(66, 309, 196, 99);
+        recordButton.setBounds(306, 309, 196, 99);
+
+        JButton[] buttons = {
+            borrowButton, returnButton,
+            registerButton, extendButton,
+            loanViewButton, recordButton
+        };
+
+        for (int i = 0; i < buttons.length; i++) {
+            buttons[i].setBackground(new Color(198, 209, 231));
+            buttons[i].setForeground(Color.BLACK);
+
+            buttons[i].setBorderPainted(false);
+            add(buttons[i]);
+        }
+
+        borrowButton.addActionListener(this);
+        returnButton.addActionListener(this);
+        registerButton.addActionListener(this);
+        loanViewButton.addActionListener(this);
+        recordButton.addActionListener(this);
     }
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
+     * 누른 메뉴 버튼에 해당하는 화면을 보여준다.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * @param  e  메뉴 버튼을 눌렀을 때 발생하는 이벤트 객체
      */
     public void actionPerformed(ActionEvent e)
     {
-         Object src = e.getSource(); 
-        if (src == BorrowButton) {
+        Object src = e.getSource();
+
+        if (src == borrowButton) {
             myFrame.showLoanPanel();
-        } else if (src == ReturnButton) {
+        } else if (src == returnButton) {
             myFrame.showReturnPanel();
-        } else if (src == RegisterButton) {
+        } else if (src == registerButton) {
             myFrame.showRegisterPanel();
-        } else if (src == LoanViewButton) {
+        } else if (src == loanViewButton) {
             myFrame.showLoanViewPanel();
-        } else if (src == RecordButton) {
+        } else if (src == recordButton) {
             myFrame.showRecordPanel();
         }
     }

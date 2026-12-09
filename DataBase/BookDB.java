@@ -55,4 +55,39 @@ public class BookDB//TreeSet사용위해 Comparable 인터페이스 구현
         bookDB.add(book);
     }
 
+    /**
+     * 대출 상태에 따라 도서 목록을 만든다.
+     *
+     * @param  onLoan  대출 중인 목록이면 true, 대출 가능 목록이면 false
+     * @return 선택한 상태의 도서 목록
+     */
+    public String display(boolean onLoan)
+    {
+        String result = "";
+
+        for (Book book : bookDB) {
+            Loan loan = book.getCurrentLoan();
+            if ((loan != null) == onLoan) {
+                result = result + "책번호 : " + book.getBookID()
+                + " / 도서 : " + book.getTitle()
+                + " / 저자 : " + book.getAuthor();
+
+                if (loan != null) {
+                    result = result + " / 반납예정일 : " + loan.getDueDate();
+                }
+
+                result = result + "\n";
+            }
+        }
+
+        if (result.equals("")) {
+            if (onLoan) {
+                return "현재 대출 중인 책이 없습니다.";
+            } else {
+                return "현재 대출 가능한 책이 없습니다.";
+            }
+        }
+        return result;
+    }
+
 }

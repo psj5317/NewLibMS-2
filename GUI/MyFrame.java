@@ -1,150 +1,132 @@
 package GUI;
-import javax.swing.*; 
-import App.NewLibMS;
-import java.awt.*; 
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.*;
+import App.NewLibMS;
 
 /**
- * MyFrame 클래스의 설명을 작성하세요.
+ * 도서관 관리 시스템의 창과 화면 전환을 관리하는 클래스
  *
- * @author (2023320012 강성하,2023320010 박성준,2022320,2022320)
- * @version (2026/12/07)
+ * @author (202230228 이지헌)
+ * @version (2026.12.09)
  */
-public class MyFrame extends JFrame implements ActionListener //리스너 겸용방식 
+public class MyFrame extends JFrame implements ActionListener
 {
-    private CardLayout cards;  
-    private JPanel cardPanel; 
-    private JPanel menuPanel; 
-    private JPanel topPanel;
-
+    private MenuPanel menuPanel;
     private LoanPanel loanPanel;
+    private ReturnPanel returnPanel;
     private RegisterPanel registerPanel;
     private LoanViewPanel loanViewPanel;
-    private RecordPanel recordPanel; 
-    private ReturnPanel returnPanel;  
-
-    private NewLibMS lib;
+    private RecordPanel recordPanel;
+    private JButton homeButton;
 
     /**
-     * MyFrame 클래스의 객체 생성자
+     * MyFrame 클래스의 객체 생성자.
+     *
+     * @param  lib  각 패널에서 사용하는 도서관 관리 시스템
      */
-    public MyFrame(NewLibMS lib)
+    public MyFrame()
     {
-        this.lib = lib;
-        this.setTitle("NewLibMS"); 
-        this.setSize(400,450);   
-        
-        setDefaultCloseOperation(EXIT_ON_CLOSE);  
+        NewLibMS lib = new NewLibMS();
+        setTitle("NewLibMS");
+        setSize(600, 500);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         menuPanel = new MenuPanel(this);
-        loanPanel = new LoanPanel(this,lib);
-        returnPanel = new ReturnPanel(this.lib);
-        registerPanel = new RegisterPanel(this.lib);
-        loanViewPanel = new LoanViewPanel(this.lib);
-        recordPanel = new RecordPanel(this.lib);
-        
-        cards = new CardLayout();
-        cardPanel = new JPanel(cards);   
+        loanPanel = new LoanPanel(lib);
+        returnPanel = new ReturnPanel(lib);
+        registerPanel = new RegisterPanel(this,lib);
+        loanViewPanel = new LoanViewPanel(this,lib);
+        recordPanel = new RecordPanel(lib);
 
-        cardPanel.add(menuPanel,"menu");//카드패널에 각 패널 부착 
-        cardPanel.add(loanPanel,"loan");  
-        cardPanel.add(returnPanel,"return");
-        cardPanel.add(registerPanel,"register"); 
-        cardPanel.add(loanViewPanel,"loanview"); 
-        cardPanel.add(recordPanel,"record");   
+        homeButton = new JButton("뒤로");
+        homeButton.setBackground(new Color(198, 209, 231));
+        homeButton.addActionListener(this);
 
-        this.add(cardPanel);
-        this.setVisible(true);
+        showMenuPanel();
     }
 
     /**
-     * homeButton을 누르는 이벤트가 발생하면 메뉴패널을 보여주는 메소드 
+     * 뒤로 버튼을 누르면 메인 메뉴를 보여준다.
      *
-     * @param  e:이벤트가 발생했을때 생성되는 이벤트 객체
-     * 
+     * @param  e  버튼을 눌렀을 때 발생하는 이벤트 객체
      */
-    public void actionPerformed(ActionEvent e){
-        Object src = e.getSource(); 
-        if (src == homeButton) {
+    public void actionPerformed(ActionEvent e)
+    {
+        // 10장(2026-2학기)_Revision.pdf 31쪽: getSource()로 버튼 확인
+        if (e.getSource() == homeButton) {
             showMenuPanel();
         }
-    } 
+    }
 
     /**
-     * 메뉴패널을 보여주는 메소드 
-     *
-     * 
-     * 
+     * 프로그램 초기 메뉴 화면
      */
     public void showMenuPanel()
     {
-        cards.show(menuPanel,"menu");
-        topPanel.setVisible(false); //메뉴패널에서 "뒤로"버튼은 안보여야함
+        setVisible(false);
+        setContentPane(menuPanel);
+        setVisible(true);
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * 대출 화면
      */
     public void showLoanPanel()
     {
-        loanPanel.reset(); 
-        card.show(cardPanel,"loan"); 
-        topPanel.setVisible(true);
+        loanPanel.reset();
+        showPanel(loanPanel);
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * 
-     * 
+     * 반납 화면
      */
     public void showReturnPanel()
     {
         returnPanel.reset();
-        cards.show(cardPanel,"return");
-        topPanel.setVisible(true);
+        showPanel(returnPanel);
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * 등록 화면
      */
     public void showRegisterPanel()
     {
-        cards.show(cardPanel,"register");
-        topPanel.setVisible(true);
-    } 
+        showPanel(registerPanel);
+    }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * 대출현황조회 화면
      */
     public void showLoanViewPanel()
     {
-        loanViewPanel.refresh();
-        cards.show(cardPanel,"loanview");
-        topPanel.setVisible(true);
-    }  
+        showPanel(loanViewPanel);
+    }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * 기록 화면
      */
     public void showRecordPanel()
     {
-        recordPanel.refresh();
-        cards.show(cardPanel,"record");
-        topPanel.setVisible(true);
+        showPanel(recordPanel);
     }
 
+    /**
+     * 뒤로 버튼과 선택한 패널을 한 화면에 배치
+     *
+     * @param  panel  창에 표시할 패널
+     */
+    private void showPanel(JPanel panel)
+    {
+        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        topPanel.add(homeButton);
 
+        JPanel screen = new JPanel(new BorderLayout());
+        screen.add(topPanel, BorderLayout.NORTH);
+        screen.add(panel, BorderLayout.CENTER);
+        setVisible(false);
+        setContentPane(screen);
+        setVisible(true);
+    }
 }

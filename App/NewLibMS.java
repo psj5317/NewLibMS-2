@@ -1,97 +1,163 @@
-package App; 
+package App;
+
 import java.time.LocalDate;
+import DataBase.*;
+import Info.*;
+
 /**
- * 도서관 관리 시스템의 기능이 있는 클래스
+ * 도서와 이용자의 등록, 대출과 반납, 대출 현황과 기록 조회를 처리하는 클래스
  *
- * @author (2023320012 강성하)
- * @version (2026/12/08)
+ * @author (202230228 이지헌)
+ * @version (2026.12.09)
  */
-public class NewLibMS
-{
+public class NewLibMS{
+    private BookDB bookDB;
+    private UserDB userDB;
+    private LoanDB loanDB;
+
     private static final int MAX_LOAN = 3;
     private static final int LOAN_DAYS = 14;
 
-    private LoanDB loanDB = new LoanDB();
-    private UserDB userDB = new UserDB();
-    private BookDB bookDB = new BookDB();
-    
     /**
-     * NewLibMS 클래스의 객체 생성자
+     * NewLibMS 클래스의 객체 생성자.
      */
-    public NewLibMS(){ 
-        loanDB = new LoanDB(); 
-        userDB = new UserDB(); 
-        bookDB = new BookDB(); 
-        
+    public NewLibMS()
+    {
+        bookDB = new BookDB();
+        userDB = new UserDB();
+        loanDB = new LoanDB();
     }
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
+     * 책 한 권을 대출한다.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * @param  bookID  대출할 도서의 ISBN
+     * @param  userID  이용자의 학번
+     * @return 대출 성공 또는 실패를 알리는 메시지
      */
-    public void borrowBook (String bookID,String userID)
-    {   Book book = bookDB.search(bookID); 
-        User user = userDB.search(userID); 
-
-    } 
-
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */
-    public void registerNewBook(String bookID,String title,String author)
+    public String borrowBook(String bookID, String userID)
     {
+        Book book = bookDB.search(bookID);
+        User user = userDB.search(userID);
 
-    }  
+        if (book == null) {
+            return "등록되지 않은 도서입니다.";
+        }
 
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */
-    public void registerNewBorrower()
-    {
+        if (user == null) {
+            return "등록되지 않은 이용자입니다.";
+        }
 
-    } 
+        Loan currentLoan = book.getCurrentLoan();
+        int loanCount = user.getLoanCount();
 
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */
-    public void displayBooksForLoan()
-    {
+        if (currentLoan != null && loanCount >= MAX_LOAN) {
+            return "이미 대출 중인 책이며 이용자의 대출 한도에 도달했습니다.";
+        } else if (currentLoan != null) {
+            return "이미 대출 중인 책입니다.";
+        } else if (loanCount >= MAX_LOAN) {
+            return "이용자의 대출 한도에 도달했습니다.";
+        }
 
-    }  
+        LocalDate borrowDate = LocalDate.now();
+        LocalDate dueDate = borrowDate.plusDays(LOAN_DAYS);
+        Loan loan = new Loan(user, book, borrowDate, dueDate, null);
 
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */
-    public void displayBooksOnLoan()
-    {
+        book.linkLoan(loan);
+        user.linkLoan(loan);
+        loanDB.save(loan);
 
-    }  
-
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */
-    public void returnBook(String bookID)
-    {
-      
+        return "대출이 완료되었습니다. 반납 예정일은 " + dueDate + "입니다.";
     }
 
+    /**
+     * 새 도서를 등록한다.
+     *
+     * @param  bookID  등록할 도서의 ISBN
+     * @param  title   도서 제목
+     * @param  author  도서 저자
+     * @return 도서 등록 성공 또는 실패를 알리는 메시지
+     */
+    public String registerNewBook(String bookID, String title, String author)
+    {
+        if (bookID.trim().isEmpty() || title.trim().isEmpty()
+        || author.trim().isEmpty()) {
+            return "도서 ID, 제목, 저자를 모두 입력하세요.";
+        }
 
+        if (bookDB.search(bookID) != null) {
+            return "이미 등록된 도서입니다.";
+        }
 
+        bookDB.save(new Book(bookID, title, author));
+        return "도서 등록이 완료되었습니다.";
+    }
+
+    /**
+     * 새 이용자를 등록한다.
+     *
+     * @param  userID  등록할 이용자의 학번
+     * @param  name    이용자의 이름
+     * @return 이용자 등록 성공 또는 실패를 알리는 메시지
+     */
+    public String registerNewBorrower(String userID, String name)
+    {
+        if (userID.trim().isEmpty() || name.trim().isEmpty()) {
+            return "이용자 ID와 이름을 모두 입력하세요.";
+        }
+
+        if (userDB.search(userID) != null) {
+            return "이미 등록된 이용자입니다.";
+        }
+
+        userDB.save(new User(userID, name));
+        return "이용자 등록이 완료되었습니다.";
+    }
+
+    /**
+     * 대출 중인 도서를 반납한다.
+     *
+     * @param  bookID  반납할 도서의 ISBN
+     * @return 반납 성공 또는 실패를 알리는 메시지
+     */
+    public String returnBook(String bookID)
+    {
+        Book book = bookDB.search(bookID);
+
+        if (book == null) {
+            return "등록되지 않은 도서입니다.";
+        }
+
+        Loan loan = book.getCurrentLoan();
+
+        if (loan == null) {
+            return "대출 중인 도서가 아닙니다.";
+        }
+
+        loan.setReturnDate(LocalDate.now());
+        loan.getBorrower().unlinkLoan(loan);
+        book.unlinkLoan();
+
+        return "반납이 완료되었습니다.";
+    }
+
+    /**
+     * 대출 가능한 도서 목록을 조회한다.
+     *
+     * @return 대출 가능한 도서 목록
+     */
+    public String displayBooksForLoan()
+    {
+        return bookDB.display(false);
+    }
+
+    /**
+     * 대출 중인 도서 목록을 조회한다.
+     *
+     * @return 대출 중인 도서 목록과 반납 예정일
+     */
+    public String displayBooksOnLoan()
+    {
+        return bookDB.display(true);
+    }
 }

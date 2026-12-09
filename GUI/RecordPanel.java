@@ -1,43 +1,48 @@
 package GUI;
-import javax.swing.*; 
-import java.awt.*; 
-import java.awt.event.*;
+
+import javax.swing.*;
+import java.awt.*;
 import App.NewLibMS;
 
 /**
- * RecordPanel 클래스의 설명을 작성하세요.
+ * 대출과 반납 기록을 표시하는 패널
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (202230228 이지헌)
+ * @version (2026.12.09)
  */
-public class RecordPanel extends JPanel implements ActionListener
+public class RecordPanel extends JPanel
 {
-    private MyFrame frame;
     private NewLibMS lib;
-    private JButton homeButton;
     private JTextArea recordArea;
 
     /**
-     * RecordPanel 클래스의 객체 생성자
+     * RecordPanel 클래스의 객체 생성자.
+     *
+     * @param  lib  대출과 반납 기록을 조회하는 도서관 관리 시스템
      */
-    public RecordPanel(MyFrame myFrame,NewLibMS lib)
+    public RecordPanel(NewLibMS lib)
     {
         this.lib = lib;
+        setLayout(null);
+        Color panelColor = new Color(198, 198, 198);
+        setBackground(panelColor);
 
-        setLayout(new GridLayout(1, 1));
         recordArea = new JTextArea();
+        recordArea.setBackground(panelColor);
         recordArea.setEditable(false);
-        add(recordArea);
+
+        //여러 줄의 글을 스크롤
+        recordArea.setLineWrap(true);
+        JScrollPane scrollPane = new JScrollPane(recordArea);
+        scrollPane.setBounds(16, 40, 540, 380);
+        add(scrollPane);
     }
 
-    /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
-     */
-    public void refresh()
-    {
-        recordArea.setText(lib.getRecords());
-    }
+    // /**
+    // * 현재 대출과 반납 기록을 화면에 표시한다.
+    // */
+    // public void refresh()
+    // {
+    // recordArea.setText(lib.getRecords());
+    // }
 }

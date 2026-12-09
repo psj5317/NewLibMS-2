@@ -1,58 +1,98 @@
 package GUI;
-import javax.swing.*; 
-import java.awt.*; 
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.*;
 import App.NewLibMS;
 
 /**
- * 대출 패널에 대한 필드와 메소드가 정의되어 있는 클래스
+ * 도서 번호와 학번을 입력받아 대출을 처리하는 패널
  *
- * @author (2023320012 강성하,2023320,2022320,2022320)
- * @version (2026/12/08)
+ * @author (202230228 이지헌)
+ * @version (2026.12.09)
  */
 public class LoanPanel extends JPanel implements ActionListener
 {
     private NewLibMS lib;
     private JTextField bookIDField;
     private JTextField userIDField;
-    private JButton loanButton;
+    private JLabel loanCountLabel;
     private JLabel resultLabel;
+    private JButton loanButton;
 
     /**
-     * LoanPanel 클래스의 객체 생성자
+     * LoanPanel 클래스의 객체 생성자.
+     *
+     * @param  lib  도서 대출을 처리하는 도서관 관리 시스템
      */
-    public LoanPanel(NewLibMS lib){
+    public LoanPanel(NewLibMS lib)
+    {
         this.lib = lib;
+        setLayout(null);
+        setBackground(new Color(198, 198, 198));
 
-        setLayout(new GridLayout(6, 1, 10, 10));
-        bookIDField = new JTextField();
+        JLabel userIDLabel = new JLabel("학번");
+        userIDLabel.setBounds(76, 48, 420, 25);
+        add(userIDLabel);
+
         userIDField = new JTextField();
-        loanButton = new JButton("대출");
-        resultLabel = new JLabel("");
-
-        add(new JLabel("대출할 도서 ID"));
-        add(bookIDField);
-        add(new JLabel("회원 ID"));
+        userIDField.setBounds(76, 79, 420, 72);
+        userIDField.setBackground(new Color(239, 242, 247));
         add(userIDField);
-        add(loanButton);
+
+        JLabel bookIDLabel = new JLabel("책 번호 (ISBN)");
+        bookIDLabel.setBounds(76, 191, 420, 25);
+        add(bookIDLabel);
+
+        bookIDField = new JTextField();
+        bookIDField.setBounds(76, 222, 420, 72);
+        bookIDField.setBackground(new Color(239, 242, 247));
+        add(bookIDField);
+
+        loanCountLabel = new JLabel("현재 대출 권수 -/3");
+        loanCountLabel.setBounds(76, 337, 304, 24);
+        add(loanCountLabel);
+
+        resultLabel = new JLabel("");
+        resultLabel.setBounds(76, 363, 420, 24);
         add(resultLabel);
+
+        loanButton = new JButton("대출");
+        loanButton.setBounds(390, 335, 106, 60);
+        loanButton.setBackground(new Color(198, 209, 231));
+        add(loanButton);
 
         loanButton.addActionListener(this);
     }
+    
+    /**
+     * 대출 화면을 다시 열 때 입력란과 결과를 초기화한다.
+     */
+    public void reset()
+    {
+        bookIDField.setText("");
+        userIDField.setText("");
+        loanCountLabel.setText("현재 대출 권수 -/3");
+        resultLabel.setText("");
+    }
 
     /**
-     * action이벤트가 발생했을때 동작을 정의하는 ActionListener 인터페이스의 추상메소드
+     * 대출 버튼을 누르면 입력한 정보로 대출을 요청한다.
      *
-     * @param  e:이벤트가 발생했을때 생성되는 ActionEvent타입의 이벤트 객체
-     * 
+     * @param  e  대출 버튼을 눌렀을 때 발생하는 이벤트 객체
      */
-    public void actionPerformed(ActionEvent e){
-        if(e.getSource() == loanButton){
+    public void actionPerformed(ActionEvent e)
+    {
+        if (e.getSource() == loanButton) {
             String bookID = bookIDField.getText();
             String userID = userIDField.getText();
+
+            if (bookID.equals("") || userID.equals("")) {
+                resultLabel.setText("책 번호와 학번을 모두 입력하세요.");
+                return;
+            }
+
             resultLabel.setText(lib.borrowBook(bookID, userID));
-            bookIDField.setText("");
-            userIDField.setText("");
         }
     }
 }

@@ -30,7 +30,7 @@ public class Loan
         this.dueDate = dueDate;
         this.returnDate = returnDate;
     }
-    
+
     /**
      * 반납일을 기록
      *
@@ -51,4 +51,13 @@ public class Loan
         return user;
     }
 
+    /**
+     * 반납 예정일을 반환한다.
+     *
+     * @return 반납 예정일
+     */
+    public LocalDate getDueDate()
+    {
+        return dueDate;
+    }
 }

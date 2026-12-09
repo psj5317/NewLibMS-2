@@ -86,4 +86,24 @@ public class Book implements Comparable<Book> //TreeSet사용위해 Comparable �
     {
         return currentLoan;
     }
+
+    /**
+     * 도서 제목을 반환한다.
+     *
+     * @return 도서 제목
+     */
+    public String getTitle()
+    {
+        return title;
+    }
+
+    /**
+     * 도서 저자를 반환한다.
+     *
+     * @return 도서 저자
+     */
+    public String getAuthor()
+    {
+        return author;
+    }
 }

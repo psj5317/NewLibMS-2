@@ -6,78 +6,68 @@ import java.awt.event.*;
 import App.NewLibMS;
 
 /**
- * 반납 패널에 대한 필드와 메소드가 정의되어 있는 클래스
+ * 도서 번호를 입력받아 반납을 처리하는 패널
  *
- * @author (2023320012 강성하,2023320,2022320,2022320)
- * @version (2026/12/08)
+ * @author (202230228 이지헌)
+ * @version (2026.12.09)
  */
 public class ReturnPanel extends JPanel implements ActionListener
 {
-    private MyFrame frame;       
-    private NewLibMS lib; 
-    private JButton backButton;
+    private NewLibMS lib;
     private JTextField bookIDField;
     private JButton returnButton;
-    private JLabel infoLabel;
+    private JLabel resultLabel;
+
     /**
-     * ReturnPanel 클래스의 객체 생성자
+     * ReturnPanel 클래스의 객체 생성자.
+     *
      */
-    public ReturnPanel(MyFrame frame, NewLibMS lib)
+    public ReturnPanel(NewLibMS lib)
     {
-        this.frame = frame;
-        this.lib = lib;
+        setLayout(null);
+        setBackground(new Color(198, 198, 198));
 
-        setLayout(new BorderLayout());
-        backButton = new JButton("뒤로");
-        bookIDField = new JTextField(); 
-        returnButton = new JButton("반납"); 
-        infoLabel = new JLabel(""); 
+        JLabel bookIDLabel = new JLabel("책 번호 (ISBN)");
+        bookIDLabel.setBounds(76, 116, 420, 25);
+        add(bookIDLabel);
 
-        JPanel backPanel = new JPanel(new GridLayout(1, 4)); //뒤로 버튼은 왼쪽 위에만 보이도록 
-        backPanel.add(backButton);
-        backPanel.add(new JLabel(""));
-        backPanel.add(new JLabel(""));
-        backPanel.add(new JLabel(""));
+        bookIDField = new JTextField();
+        bookIDField.setBounds(76, 152, 420, 72);
+        bookIDField.setBackground(new Color(239, 242, 247));
+        add(bookIDField);
 
-        JPanel inputPanel = new JPanel(new GridLayout(1, 2, 10, 10));
-        inputPanel.add(bookIDField);
-        inputPanel.add(new JLabel("도서 ID"));
+        returnButton = new JButton("반납");
+        returnButton.setBounds(233, 246, 106, 60);
+        returnButton.setBackground(new Color(198, 209, 231));
+        add(returnButton);
 
-        JPanel contentPanel = new JPanel(new GridLayout(3, 1, 10, 10));
-        contentPanel.add(inputPanel);
-        contentPanel.add(infoLabel);
-        contentPanel.add(returnButton);
-
-        add(backPanel, BorderLayout.NORTH);
-        add(contentPanel, BorderLayout.CENTER);
-
-        backButton.addActionListener(this);
-        bookIDField.addActionListener(this);
+        resultLabel = new JLabel("");
+        resultLabel.setBounds(76, 317, 420, 25);
+        add(resultLabel);
+        
         returnButton.addActionListener(this);
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * 반납 화면의 입력란과 결과 문구 초기화
      */
-    public voiid reset()
+    public void reset()
     {
-        bookIDField.setText(""); 
-        infoLabel.setText("");
+        bookIDField.setText("");
+        resultLabel.setText("");
     }
 
+    /**
+     * 입력한 도서 번호로 반납을 요청한다.
+     *
+     * @param  e  반납 버튼을 눌렀을 때 발생하는 이벤트 객체
+     */
     public void actionPerformed(ActionEvent e)
     {
-        if(e.getSource() == backButton){
-            frame.showMenuPanel();} 
-        else if(e.getSource() == bookIDField){
-            infoLabel.setText(lib.getBorrowerInfo(bookIDField.getText()));} 
-        else if(e.getSource() == returnButton){
-            String id = bookIDField.getText(); 
-            infoLabel.setText(lib.returnBook(id)); 
-            bookIDField.setText("");//책id 텍스트 필드 비우기
+        if (e.getSource() == returnButton) {
+            String bookID = bookIDField.getText();
+            resultLabel.setText(lib.returnBook(bookID));
+            bookIDField.setText("");
         }
     }
 }
