@@ -1,9 +1,10 @@
 package Info;
 import java.util.*;
+
 /**
  * 이용자 객체를 관리하는User 클래스
  *
- * @author (2022320010 임연택)
+ * @author (2022320010 임연택, 2022320028 이지헌)
  * @version (2026.12.09)
  */
 public class User

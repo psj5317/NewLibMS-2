@@ -3,7 +3,7 @@ import java.time.LocalDate;
 /**
  * 대출 객체를 관리하는 Loan 클래스
  *
- * @author (2022320010 임연택)
+ * @author (2022320010 임연택, 2022320028 이지헌)
  * @version (2026.12.09)
  */
 public class Loan
@@ -15,7 +15,12 @@ public class Loan
     private LocalDate returnDate;
 
     /**
-     * Loan 클래스의 객체 생성자
+     * Loan 클래스의 객체 생성자.
+     *
+     * @param user 도서를 대출한 이용자
+     * @param book 대출 도서
+     * @param borrowDate 대출일
+     * @param dueDate 반납 예정일
      */
     public Loan(User user, Book book, LocalDate borrowDate, LocalDate dueDate, LocalDate returnDate)
     {
@@ -27,10 +32,9 @@ public class Loan
     }
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
+     * 대출한 이용자를 조회한다.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * @return 대출한 이용자
      */
     public User getBorrower()
     {
