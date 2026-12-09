@@ -1,5 +1,6 @@
 package Info;
 import java.util.*;
+
 /**
  * 이용자 객체를 관리하는User 클래스
  *

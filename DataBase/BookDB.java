@@ -9,13 +9,21 @@ import Info.*;
  */
 public class BookDB//TreeSet사용위해 Comparable 인터페이스 구현 
 {
-    private TreeSet<Book> bookDB = new TreeSet<>();
+    private TreeSet<Book> bookDB;
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
+     * BookDB 클래스의 객체 생성자
+     */
+    public BookDB()
+    {
+        bookDB = new TreeSet<Book>();
+    }
+
+    /**
+     * 책 ID로 책을 찾음
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * @param bookID 
+     * @return 찾은 책, 없으면 null
      */
     public Book search(String bookID)
     {
@@ -28,21 +36,19 @@ public class BookDB//TreeSet사용위해 Comparable 인터페이스 구현
     } 
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 새 도서에 부여할 ID를 발급한다. (B00001, B00002, ...)
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return    새로 발급한 도서 ID
      */
-    public void generateBookID()
+    public String generateBookID()
     {
-        //
+        return String.format("B%05d", bookDB.size() + 1);
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 책을 저장한다
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  book  저장할 책
      */
     public void save(Book book)
     {

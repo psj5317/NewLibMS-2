@@ -16,6 +16,11 @@ public class Loan
 
     /**
      * Loan 클래스의 객체 생성자
+     *
+     * @param user 도서를 대출한 이용자
+     * @param book 대출 도서
+     * @param borrowDate 대출일
+     * @param dueDate 반납 예정일
      */
     public Loan(User user, Book book, LocalDate borrowDate, LocalDate dueDate, LocalDate returnDate)
     {
@@ -25,7 +30,7 @@ public class Loan
         this.dueDate = dueDate;
         this.returnDate = returnDate;
     }
-
+    
     /**
      * 반납일을 기록
      *

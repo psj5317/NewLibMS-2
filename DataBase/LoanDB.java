@@ -9,13 +9,20 @@ import Info.*;
  */
 public class LoanDB
 {
-    private ArrayList<Loan> loanDB = new ArrayList<>();
+    private ArrayList<Loan> loanDB;
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * LoanDB 클래스의 객체 생성자
+     */
+    public LoanDB()
+    {
+        loanDB = new ArrayList<Loan>();
+    }
+    
+    /**
+     * 대출 기록을 저장
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  loan  저장할 대출 기록
      */
     public void save(Loan loan)
     {
