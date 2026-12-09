@@ -92,7 +92,7 @@ public class LoanPanel extends JPanel implements ActionListener
                 return;
             }
 
-            resultLabel.setText(lib.borrowBook(bookID, userID));
+            loanCountLabel.setText(lib.borrowBook(bookID, userID));
         }
     }
 }

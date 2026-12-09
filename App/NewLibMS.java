@@ -67,10 +67,10 @@ public class NewLibMS{
         user.linkLoan(loan);
         loanDB.save(loan);
 
-        return "대출이 완료되었습니다. 반납 예정일은 " + dueDate + "입니다.";
+        return "현재 대출 권수 " + user.getLoanCount() + "/" + 3 + "\n반납 예정일: " + dueDate;
     }
 
-    /**
+     /**
      * 새 도서를 등록한다.
      *
      * @param  bookID  등록할 도서의 ISBN

@@ -2,10 +2,10 @@ import GUI.MyFrame;
 
 
 /**
- * MyApp 클래스의 설명을 작성하세요.
+ * 프로그램 실행 클래스
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2022320028 이지헌)
+ * @version (2026.12.10)
  */
 public class MyApp
 {
