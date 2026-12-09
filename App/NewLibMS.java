@@ -1,26 +1,30 @@
-package App;
+package App; 
+import java.time.LocalDate;
 /**
- * NewLibMS 클래스의 설명을 작성하세요.
+ * 도서관 관리 시스템의 기능이 있는 클래스
  *
- * @author (작성자 이름)
- * @version ()
+ * @author (2023320012 강성하)
+ * @version (2026/12/08)
  */
 public class NewLibMS
 {
     private static final int MAX_LOAN = 3;
     private static final int LOAN_DAYS = 14;
 
-    // private LoanDB loanDB = new LoanDB();
-    // private UserDB userDB = new UserDB();
-    // private BookDB bookDB = new BookDB();
+    private LoanDB loanDB = new LoanDB();
+    private UserDB userDB = new UserDB();
+    private BookDB bookDB = new BookDB();
+    private String records; 
+    private int recordCount;
 
     /**
      * NewLibMS 클래스의 객체 생성자
      */
-    public NewLibMS()
-    {
-        // // 인스턴스 변수 초기화
-        // x = 0;
+    public NewLibMS(){ 
+        loanDB = new LoanDB(); 
+        userDB = new UserDB(); 
+        bookDB = new BookDB(); 
+        
     }
 
     /**
