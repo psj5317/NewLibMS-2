@@ -11,9 +11,12 @@ public class User
     private String userID;
     private String name;
     private List<Loan> loanDB;
-    
+
     /**
      * User 클래스의 객체 생성자
+     * 
+     * @param  userID  고유 사용자 ID(학번)
+     * @param  name    이용자 이름
      */
     public User(String userID, String name)
     {
@@ -23,51 +26,51 @@ public class User
     }
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
+     * 이용자 정보(ID, 이름)를 화면에 출력
+     * 
+     */
+    public void display()
+    {
+        System.out.printf(userID, name);//원하는 출력 결과에 맞게 바꿔주세요
+    }   
+
+    /**
+     * 반납 시 이 이용자와 대출 기록의 연결을 해제
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * @param  loan  연결을 해제할 대출 기록
+     */
+    public void unlinkLoan(Loan loan)
+    {
+        loanDB.remove(loan);
+    } 
+
+    /**
+     * 이 이용자를 대출 기록과 연결
+     *
+     * @param  loan  연결할 대출 기록
+     */
+    public void linkLoan(Loan loan)
+    {
+        loanDB.add(loan);
+    }
+
+    /**
+     * 이용자 ID를 반환
+     *
+     * @return    이용자 ID
+     */
+    public String getUserID()
+    {
+        return userID;
+    }
+        
+    /**
+     * 현재 대출 중인 책의 수를 반환
+     *
+     * @return    현재 대출 권수
      */
     public int getLoanCount()
     {  
         return loanDB.size();
     } 
-
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */ 
-    public void display()
-    {
-        //
-    }   
-
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */ 
-    public void unlinkLoan(Loan loan)
-    {
-       loanDB.remove(loan);
-    } 
-    
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */ 
-    public void linkLoan(Loan loan)
-    {
-        loanDB.add(loan);
-    }
-    
-    public String getUserID()
-    {
-        return userID;
-    }
 }

@@ -23,28 +23,27 @@ public class Loan
         this.book = book;
         this.borrowDate = borrowDate;
         this.dueDate = dueDate;
-        this.returnDate = null;
+        this.returnDate = returnDate;
     }
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
+     * 반납일을 기록
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
-     */
-    public User getBorrower()
-    {
-        return user;
-    }
-    
-    /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * @param  today  반납한 날짜
      */
     public void setReturnDate(LocalDate today)
     {
         this.returnDate = today;
     }
+
+    /**
+     * 책을 대출한 이용자를 반환
+     *
+     * @return    대출자
+     */
+    public User getBorrower()
+    {
+        return user;
+    }
+
 }
