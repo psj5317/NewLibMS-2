@@ -1,18 +1,17 @@
 package Info;
+import java.util.*;
 /**
  * User 클래스의 설명을 작성하세요.
  *
  * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @version (2026.12.09)
  */
 public class User
 {
-    
     private String userID;
-    private String name; 
-    private int loanCount; 
-    private final int MAX_LOAN = 3; //최대 대출 건수 
-
+    private String name;
+    private List<Loan> loanDB;
+    
     /**
      * User 클래스의 객체 생성자
      */
@@ -20,7 +19,7 @@ public class User
     {
         this.userID = userID;
         this.name = name;   
-        
+        this.loanDB = new ArrayList<>();
     }
 
     /**
@@ -31,8 +30,7 @@ public class User
      */
     public int getLoanCount()
     {  
-        return loanCount;
-
+        return loanDB.size();
     } 
 
     /**
@@ -41,9 +39,9 @@ public class User
      * @param  y  메소드의 샘플 파라미터
      * @return    x 와 y의 합
      */ 
-    public String toString()
+    public void display()
     {
-       return userID + "(" + name + ")";
+        //
     }   
 
     /**
@@ -54,7 +52,7 @@ public class User
      */ 
     public void unlinkLoan(Loan loan)
     {
-       
+       loanDB.remove(loan);
     } 
     
     /**
@@ -65,6 +63,6 @@ public class User
      */ 
     public void linkLoan(Loan loan)
     {
-       
+        loanDB.add(loan);
     } 
 }

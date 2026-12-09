@@ -4,9 +4,9 @@ package Info;
  * 책의 
  *
  * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @version (2026.12.09)
  */
-public class Book
+public class Book implements Comparable<Book>
 {
     private String bookID;
     private String title;
@@ -43,7 +43,7 @@ public class Book
      */
     public void display()
     {
-
+        //
     }
     
     /**
@@ -54,7 +54,7 @@ public class Book
      */ 
     public void unlinkLoan()
     {
-       
+        this.currentLoan = null;   
     } 
     
     /**
@@ -65,6 +65,11 @@ public class Book
      */ 
     public void linkLoan(Loan loan)
     {
-       
-    } 
+        this.currentLoan = loan;       
+    }
+    
+    public int compareTo(Book other)
+    {
+        return bookID.compareTo(other.bookID);
+    }
 }
