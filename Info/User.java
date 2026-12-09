@@ -1,9 +1,9 @@
 package Info;
 import java.util.*;
 /**
- * User 클래스의 설명을 작성하세요.
+ * 이용자 객체를 관리하는User 클래스
  *
- * @author (작성자 이름)
+ * @author (2022320010 임연택)
  * @version (2026.12.09)
  */
 public class User
@@ -64,5 +64,10 @@ public class User
     public void linkLoan(Loan loan)
     {
         loanDB.add(loan);
-    } 
+    }
+    
+    public String getUserID()
+    {
+        return userID;
+    }
 }

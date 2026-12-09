@@ -1,9 +1,9 @@
 package Info;
 import java.time.LocalDate;
 /**
- * Loan 클래스의 설명을 작성하세요.
+ * 대출 객체를 관리하는 Loan 클래스
  *
- * @author (작성자 이름)
+ * @author (2022320010 임연택)
  * @version (2026.12.09)
  */
 public class Loan

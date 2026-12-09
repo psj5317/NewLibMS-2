@@ -1,12 +1,12 @@
 package Info;
 
 /**
- * 책의 
+ * 책 객체를 관리하는 Book 클래스
  *
- * @author (작성자 이름)
+ * @author (2022320010 임연택)
  * @version (2026.12.09)
  */
-public class Book implements Comparable<Book>
+public class Book implements Comparable<Book> //TreeSet사용위해 Comparable 인터페이스 구현
 {
     private String bookID;
     private String title;
@@ -71,5 +71,10 @@ public class Book implements Comparable<Book>
     public int compareTo(Book other)
     {
         return bookID.compareTo(other.bookID);
+    }
+    
+    public String getBookID()
+    {
+        return bookID;
     }
 }

@@ -14,9 +14,7 @@ public class NewLibMS
     private LoanDB loanDB = new LoanDB();
     private UserDB userDB = new UserDB();
     private BookDB bookDB = new BookDB();
-    private String records; 
-    private int recordCount;
-
+    
     /**
      * NewLibMS 클래스의 객체 생성자
      */
