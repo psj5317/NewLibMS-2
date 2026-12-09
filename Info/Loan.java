@@ -13,16 +13,18 @@ public class Loan
     private Book book;
     private LocalDate borrowDate;
     private LocalDate dueDate;
+    private LocalDate returnDate;
 
     /**
      * Loan 클래스의 객체 생성자
      */
-    public Loan(User user, Book book, LocalDate borrowDate, LocalDate dueDate)
+    public Loan(User user, Book book, LocalDate borrowDate, LocalDate dueDate, LocalDate returnDate)
     {
         this.user = user;
         this.book = book;
         this.borrowDate = borrowDate;
         this.dueDate = dueDate;
+        this.returnDate = returnDate;
     }
 
     /**
@@ -43,9 +45,8 @@ public class Loan
      * @param  y  메소드의 샘플 파라미터
      * @return    x 더하기 y의 결과값을 반환
      */
-    public void completeReturn()
+    public void setReturnDate(LocalDate today)
     {
-        
         
     }
 }

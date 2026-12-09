@@ -11,17 +11,17 @@ public class Book
     private String bookID;
     private String title;
     private String author;  
-    Loan currentLoan;//현재 대출 정보 
+    private Loan currentLoan;//현재 대출 정보 
 
     /**
      * Book 클래스의 객체 생성자
      */
-    public Book(String bookID, String title, String author)
+    public Book(String bookID, String title, String author, Loan currentLoan)
     {
         this.bookID = bookID;
         this.title = title;
         this.author = author;
-
+        this.currentLoan = currentLoan;
     }
     
     /**
@@ -45,4 +45,26 @@ public class Book
     {
 
     }
+    
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */ 
+    public void unlinkLoan()
+    {
+       
+    } 
+    
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */ 
+    public void linkLoan(Loan loan)
+    {
+       
+    } 
 }
