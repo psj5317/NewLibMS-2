@@ -13,11 +13,10 @@ import App.NewLibMS;
 public class LoanPanel extends JPanel implements ActionListener
 {
     private NewLibMS lib;
-    private JTextField userIDField;
     private JTextField bookIDField;
-    private JLabel countLabel;
+    private JTextField userIDField;
     private JButton loanButton;
-    private JLabel infoLabel;
+    private JLabel resultLabel;
 
     /**
      * LoanPanel 클래스의 객체 생성자
@@ -25,60 +24,35 @@ public class LoanPanel extends JPanel implements ActionListener
     public LoanPanel(NewLibMS lib){
         this.lib = lib;
 
-        setLayout(new GridLayout(2, 1, 10, 10));
-        userIDField = new JTextField();
+        setLayout(new GridLayout(6, 1, 10, 10));
         bookIDField = new JTextField();
-        countLabel = new JLabel("대출건수 -/3");
+        userIDField = new JTextField();
         loanButton = new JButton("대출");
-        infoLabel = new JLabel("");
+        resultLabel = new JLabel("");
 
-        JPanel inputPanel = new JPanel(new GridLayout(3, 3, 10, 10));
-        inputPanel.add(userIDField);
-        inputPanel.add(new JLabel("학번"));
-        inputPanel.add(countLabel);
-        inputPanel.add(bookIDField);
-        inputPanel.add(new JLabel("책번호"));
-        inputPanel.add(new JLabel(""));
-        inputPanel.add(new JLabel(""));
-        inputPanel.add(new JLabel(""));
-        inputPanel.add(loanButton);
+        add(new JLabel("대출할 도서 ID"));
+        add(bookIDField);
+        add(new JLabel("회원 ID"));
+        add(userIDField);
+        add(loanButton);
+        add(resultLabel);
 
-        add(inputPanel);
-        add(infoLabel);
-
-        userIDField.addActionListener(this);
-        bookIDField.addActionListener(this);
         loanButton.addActionListener(this);
     }
 
     /**
-     * 화면이 열릴 때 입력칸과 표시 내용을 비우는 메소드
-     */
-    public void reset(){
-        userIDField.setText("");
-        bookIDField.setText("");
-        countLabel.setText("대출건수 -/3");
-        infoLabel.setText("");
-    }
-
-    /**
      * action이벤트가 발생했을때 동작을 정의하는 ActionListener 인터페이스의 추상메소드
-     * 
      *
      * @param  e:이벤트가 발생했을때 생성되는 ActionEvent타입의 이벤트 객체
      * 
      */
     public void actionPerformed(ActionEvent e){
-        if(e.getSource() == userIDField){
-            countLabel.setText(lib.getUserLoanInfo(userIDField.getText()));
-        } else if(e.getSource() == bookIDField){
-            infoLabel.setText(lib.getBookInfo(bookIDField.getText()));
-        } else if(e.getSource() == loanButton){
+        if(e.getSource() == loanButton){
             String bookID = bookIDField.getText();
             String userID = userIDField.getText();
-            infoLabel.setText(lib.borrowBook(bookID, userID));
-            countLabel.setText(lib.getUserLoanInfo(userID));
+            resultLabel.setText(lib.borrowBook(bookID, userID));
             bookIDField.setText("");
+            userIDField.setText("");
         }
     }
 }

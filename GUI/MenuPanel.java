@@ -1,5 +1,7 @@
 package GUI;
-
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
 
 /**
  * MenuPanel 클래스의 설명을 작성하세요.
@@ -9,16 +11,41 @@ package GUI;
  */
 public class MenuPanel
 {
-    // 인스턴스 변수 - 다음의 예제를 사용자에 맞게 변경하세요.
-    private int x;
+    private JButton BorrowButton;
+    private JButton ReturnButton;
+    private JButton RegisterButton;
+    private JButton LoanViewButton;
+    private JButton RecordButton;
 
     /**
      * MenuPanel 클래스의 객체 생성자
      */
-    public MenuPanel()
-    {
-        // 인스턴스 변수 초기화
-        x = 0;
+    public MenuPanel(MyFrame myFrame){       
+        this.frame = frame; 
+        
+        setLayout(new GridLayout(3,2,15,15));   
+        
+        BorrowButton = new JButton("대출"); //버튼 객체 생성 
+        ReturnButton  = new JButton("반납");
+        RegisterButton  = new JButton("등록");
+        LoanViewButton  = new JButton("대출현황 조회");
+        RecordButton  = new JButton("기록"); 
+
+        add(BorrowButton); //메뉴 패널에 각 버튼 부착 
+        add(new JLabel(""));
+        add(ReturnButton); 
+        add(RegisterButton); 
+        add(LoanViewButton); 
+        add(RecordButton);  
+
+        BorrowButton.addActionListener(this);
+        ReturnButton.addActionListener(this);
+        RegisterButton.addActionListener(this);
+        LoanViewButton.addActionListener(this);
+        RecordButton.addActionListener(this); 
+        
+        
+        
     }
 
     /**
@@ -27,9 +54,19 @@ public class MenuPanel
      * @param  y  메소드의 샘플 파라미터
      * @return    x 더하기 y의 결과값을 반환
      */
-    public int sampleMethod(int y)
+    public void actionPerformed(ActionEvent e)
     {
-        // 여기에 코드를 작성하세요.
-        return x + y;
+         Object src = e.getSource(); 
+        if (src == BorrowButton) {
+            myFrame.showLoanPanel();
+        } else if (src == ReturnButton) {
+            myFrame.showReturnPanel();
+        } else if (src == RegisterButton) {
+            myFrame.showRegisterPanel();
+        } else if (src == LoanViewButton) {
+            myFrame.showLoanViewPanel();
+        } else if (src == RecordButton) {
+            myFrame.showRecordPanel();
+        }
     }
 }
