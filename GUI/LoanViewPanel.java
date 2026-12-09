@@ -53,7 +53,7 @@ public class LoanViewPanel extends JPanel implements ActionListener
         listPanel.setBackground(panelColor);
 
         backButton = new JButton("뒤로");
-        backButton.setBounds(18, 12, 56, 34);
+        backButton.setBounds(18, 12, 60, 34);
         backButton.setBackground(Color.LIGHT_GRAY);
         listPanel.add(backButton);
 

@@ -57,7 +57,7 @@ public class RegisterPanel extends JPanel implements ActionListener
         
         //이용자 등록 화면
         userMenuButton = new JButton("이용자 등록");
-        userMenuButton.setBounds(66, 165, 196, 99);
+        userMenuButton.setBounds(68, 183, 196, 98);
         userMenuButton.setBackground(buttonColor);
         add(userMenuButton);
 
@@ -66,7 +66,7 @@ public class RegisterPanel extends JPanel implements ActionListener
         userPanel.setBackground(panelColor);
 
         userBackButton = new JButton("뒤로");
-        userBackButton.setBounds(18, 12, 60, 34); //tnwjd
+        userBackButton.setBounds(31, 23, 80, 40); //tnwjd
         userBackButton.setBackground(buttonColor);
         userPanel.add(userBackButton);
 
@@ -80,16 +80,16 @@ public class RegisterPanel extends JPanel implements ActionListener
         userPanel.add(nameField);
 
         JLabel userIDLabel = new JLabel("학번");
-        userIDLabel.setBounds(76, 235, 420, 25);
+        userIDLabel.setBounds(76, 225, 420, 25);
         userPanel.add(userIDLabel);
 
         userIDField = new JTextField();
-        userIDField.setBounds(76, 266, 420, 72);
+        userIDField.setBounds(76, 257, 420, 72);
         userIDField.setBackground(fieldColor);
         userPanel.add(userIDField);
 
         userRegisterButton = new JButton("등록");
-        userRegisterButton.setBounds(390, 371, 106, 60);
+        userRegisterButton.setBounds(390, 360, 106, 60);
         userRegisterButton.setBackground(buttonColor);
         userPanel.add(userRegisterButton);
 
@@ -99,7 +99,7 @@ public class RegisterPanel extends JPanel implements ActionListener
 
         // 책 등록 화면
         bookMenuButton = new JButton("책 등록");
-        bookMenuButton.setBounds(306, 165, 196, 99);
+        bookMenuButton.setBounds(308, 183, 196, 98);
         bookMenuButton.setBackground(buttonColor);
         add(bookMenuButton);
         
@@ -140,7 +140,7 @@ public class RegisterPanel extends JPanel implements ActionListener
         bookPanel.add(authorField);
 
         bookRegisterButton = new JButton("등록");
-        bookRegisterButton.setBounds(233, 357, 106, 50);
+        bookRegisterButton.setBounds(233, 372, 106, 50);
         bookRegisterButton.setBackground(buttonColor);
         bookPanel.add(bookRegisterButton);
 
@@ -148,7 +148,6 @@ public class RegisterPanel extends JPanel implements ActionListener
         bookResultLabel.setBounds(76, 411, 420, 25);
         bookPanel.add(bookResultLabel);
 
-        // 10장(2026-2학기)_Revision.pdf 31쪽: 버튼 이벤트 연결
         userMenuButton.addActionListener(this);
         bookMenuButton.addActionListener(this);
         userBackButton.addActionListener(this);

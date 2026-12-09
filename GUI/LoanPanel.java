@@ -32,33 +32,33 @@ public class LoanPanel extends JPanel implements ActionListener
         setBackground(new Color(198, 198, 198));
 
         JLabel userIDLabel = new JLabel("학번");
-        userIDLabel.setBounds(76, 48, 420, 25);
+        userIDLabel.setBounds(89, 90, 404, 25);
         add(userIDLabel);
 
         userIDField = new JTextField();
-        userIDField.setBounds(76, 79, 420, 72);
+        userIDField.setBounds(89, 120, 404, 69);
         userIDField.setBackground(new Color(239, 242, 247));
         add(userIDField);
 
         JLabel bookIDLabel = new JLabel("책 번호 (ISBN)");
-        bookIDLabel.setBounds(76, 191, 420, 25);
+        bookIDLabel.setBounds(88, 210, 404, 25);
         add(bookIDLabel);
 
         bookIDField = new JTextField();
-        bookIDField.setBounds(76, 222, 420, 72);
+        bookIDField.setBounds(88, 240, 404, 69);
         bookIDField.setBackground(new Color(239, 242, 247));
         add(bookIDField);
 
         loanCountLabel = new JLabel("현재 대출 권수 -/3");
-        loanCountLabel.setBounds(76, 337, 304, 24);
+        loanCountLabel.setBounds(88, 350, 292, 24);
         add(loanCountLabel);
 
         resultLabel = new JLabel("");
-        resultLabel.setBounds(76, 363, 420, 24);
+        resultLabel.setBounds(88, 380, 292, 24);
         add(resultLabel);
 
         loanButton = new JButton("대출");
-        loanButton.setBounds(390, 335, 106, 60);
+        loanButton.setBounds(390, 345, 102, 58);
         loanButton.setBackground(new Color(198, 209, 231));
         add(loanButton);
 

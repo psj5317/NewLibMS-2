@@ -54,7 +54,6 @@ public class MyFrame extends JFrame implements ActionListener
      */
     public void actionPerformed(ActionEvent e)
     {
-        // 10장(2026-2학기)_Revision.pdf 31쪽: getSource()로 버튼 확인
         if (e.getSource() == homeButton) {
             showMenuPanel();
         }
@@ -119,14 +118,11 @@ public class MyFrame extends JFrame implements ActionListener
      */
     private void showPanel(JPanel panel)
     {
-        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        topPanel.add(homeButton);
+        homeButton.setBounds(28, 20, 80, 40);
+        panel.add(homeButton);
 
-        JPanel screen = new JPanel(new BorderLayout());
-        screen.add(topPanel, BorderLayout.NORTH);
-        screen.add(panel, BorderLayout.CENTER);
         setVisible(false);
-        setContentPane(screen);
+        setContentPane(panel);
         setVisible(true);
     }
 }
