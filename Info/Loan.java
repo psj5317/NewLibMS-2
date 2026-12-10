@@ -82,13 +82,12 @@ public class Loan
     }
 
     /**
-     * 현재 반납 예정일을 지정한 일수만큼 연장한다.
+     * 현재 반납 예정일 연장
      *
      * @param  days  추가로 연장할 일수
      */
     public void extendDueDate(int days)
     {
-        // PBL App/NewLibMS.java의 borrowBook(): plusDays()로 날짜 계산
         dueDate = dueDate.plusDays(days);
     }
 }
