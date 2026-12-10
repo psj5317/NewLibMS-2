@@ -60,7 +60,7 @@ public class MenuPanel extends JPanel implements ActionListener
             buttons[i].setBackground(new Color(198, 209, 231));
             buttons[i].setForeground(Color.BLACK);
 
-            buttons[i].setBorderPainted(false);
+            buttons[i].setBorderPainted(false); 
             add(buttons[i]);
         }
 

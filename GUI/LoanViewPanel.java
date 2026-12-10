@@ -58,7 +58,7 @@ public class LoanViewPanel extends JPanel implements ActionListener
         listPanel.add(backButton);
 
         titleLabel = new JLabel("");
-        titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(titleLabel, BorderLayout.CENTER);
         titleLabel.setBounds(16, 60, 540, 27);
         listPanel.add(titleLabel);
 
