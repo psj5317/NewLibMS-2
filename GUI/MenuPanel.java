@@ -57,7 +57,7 @@ public class MenuPanel extends JPanel implements ActionListener
         };
 
         for (int i = 0; i < buttons.length; i++) {
-            buttons[i].setBackground(new Color(198, 209, 231));
+            buttons[i].setBackground(new Color(200, 200, 230));
             buttons[i].setForeground(Color.BLACK);
 
             buttons[i].setBorderPainted(false); 
