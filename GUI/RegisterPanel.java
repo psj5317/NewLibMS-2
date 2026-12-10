@@ -6,10 +6,10 @@ import java.awt.event.*;
 import App.NewLibMS;
 
 /**
- * 이용자 등록과 책 등록 화면을 구성하는 클래스
+- 이용자 등록과 책 등록 화면을 구성하는 클래스
  *
- * @author (2022320010 임연택, 2022320028 이지헌, 2023320012 강성하, 2023320010 박성준)
- * @version (2026.12.09)
+- @author (2022320010 임연택, 2022320028 이지헌, 2023320012 강성하, 2023320010 박성준)
+- @version (2026.12.09)
  */
 public class RegisterPanel extends JPanel implements ActionListener
 {
@@ -39,7 +39,7 @@ public class RegisterPanel extends JPanel implements ActionListener
     private JLabel bookResultLabel;
 
     /**
-     * RegisterPanel 클래스의 객체 생성자.
+- RegisterPanel 클래스의 객체 생성자.
      *
      */
     public RegisterPanel(MyFrame myFrame, NewLibMS lib)
@@ -112,30 +112,30 @@ public class RegisterPanel extends JPanel implements ActionListener
         bookPanel.add(bookBackButton);
 
         JLabel titleLabel = new JLabel("책 이름");
-        titleLabel.setBounds(76, 158, 420, 24);
+        titleLabel.setBounds(76, 110, 420, 24);
         bookPanel.add(titleLabel);
 
         titleField = new JTextField();
-        titleField.setBounds(76, 184, 420, 58);
+        titleField.setBounds(76, 136, 420, 58);
         titleField.setBackground(fieldColor);
         bookPanel.add(titleField);
 
         JLabel authorLabel = new JLabel("저자");
-        authorLabel.setBounds(76, 259, 420, 24);
+        authorLabel.setBounds(76, 211, 420, 24);
         bookPanel.add(authorLabel);
 
         authorField = new JTextField();
-        authorField.setBounds(76, 285, 420, 58);
+        authorField.setBounds(76, 237, 420, 58);
         authorField.setBackground(fieldColor);
         bookPanel.add(authorField);
 
         bookRegisterButton = new JButton("등록");
-        bookRegisterButton.setBounds(233, 372, 106, 50);
+        bookRegisterButton.setBounds(233, 322, 106, 50);
         bookRegisterButton.setBackground(buttonColor);
         bookPanel.add(bookRegisterButton);
 
         bookResultLabel = new JLabel("");
-        bookResultLabel.setBounds(76, 411, 420, 25);
+        bookResultLabel.setBounds(76, 386, 420, 25);
         bookPanel.add(bookResultLabel);
 
         userMenuButton.addActionListener(this);
@@ -147,7 +147,7 @@ public class RegisterPanel extends JPanel implements ActionListener
     }
 
     /**
-     * 등록 화면의 입력란과 결과 문구를 초기화한다.
+- 등록 화면의 입력란과 결과 문구를 초기화한다.
      */
     public void reset()
     {
@@ -160,9 +160,9 @@ public class RegisterPanel extends JPanel implements ActionListener
     }
 
     /**
-     * 선택한 등록 화면을 열거나 입력된 정보로 등록을 요청한다.
+- 선택한 등록 화면을 열거나 입력된 정보로 등록을 요청한다.
      *
-     * @param  e  버튼을 눌렀을 때 발생하는 이벤트 객체
+- @param  e  버튼을 눌렀을 때 발생하는 이벤트 객체
      */
     public void actionPerformed(ActionEvent e)
     {
