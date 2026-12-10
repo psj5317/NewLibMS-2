@@ -8,7 +8,7 @@ import App.NewLibMS;
 /**
  * 대출 가능한 도서와 대출 중인 도서 목록을 보여주는 패널
  *
- * @author (202230228 이지헌)
+ * @author (2022320010 임연택, 2022320028 이지헌, 2023320012 강성하, 2023320010 박성준)
  * @version (2026.12.09)
  */
 public class LoanViewPanel extends JPanel implements ActionListener
@@ -58,7 +58,7 @@ public class LoanViewPanel extends JPanel implements ActionListener
         listPanel.add(backButton);
 
         titleLabel = new JLabel("");
-        titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(titleLabel, BorderLayout.CENTER);
         titleLabel.setBounds(16, 60, 540, 27);
         listPanel.add(titleLabel);
 
