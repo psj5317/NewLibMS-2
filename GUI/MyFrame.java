@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import App.NewLibMS;
+import DataBase.LoanDB;
 
 /**
  * 도서관 관리 시스템의 창과 화면 전환을 관리하는 클래스
@@ -108,7 +109,8 @@ public class MyFrame extends JFrame implements ActionListener
      */
     public void showRecordPanel()
     {
-        showPanel(recordPanel);
+        //showPanel(recordPanel);
+        LoanDB.printRecords();
     }
 
     /**
@@ -125,4 +127,5 @@ public class MyFrame extends JFrame implements ActionListener
         setContentPane(panel);
         setVisible(true);
     }
+    
 }

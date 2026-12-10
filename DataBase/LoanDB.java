@@ -9,7 +9,7 @@ import Info.*;
  */
 public class LoanDB
 {
-    private ArrayList<Loan> loanDB;
+    private static ArrayList<Loan> loanDB;
 
     /**
      * LoanDB 클래스의 객체 생성자
@@ -18,7 +18,7 @@ public class LoanDB
     {
         loanDB = new ArrayList<Loan>();
     }
-    
+
     /**
      * 대출 기록을 저장
      *
@@ -27,6 +27,32 @@ public class LoanDB
     public void save(Loan loan)
     {
         loanDB.add(loan);
+    }
+
+    /**
+     * 저장된 대출과 반납 기록을 터미널에 출력
+     */
+    public static void printRecords()
+    {
+        System.out.printf("=== 대출·반납 기록 ===%n");
+
+        if (loanDB.isEmpty()) {
+            System.out.printf("저장된 기록이 없습니다.%n");
+            return;
+        }
+
+        for (Loan loan : loanDB) {
+            String userID = loan.getBorrower().getUserID();
+            String title = loan.getBook().getTitle();
+
+            System.out.printf("[대출] 학번: %s / 도서: %s / 반납 예정일: %s%n",
+                userID, title, loan.getDueDate());
+
+            if (loan.getReturnDate() != null) {
+                System.out.printf("[반납] 학번: %s / 도서: %s / 반납일: %s%n",
+                    userID, title, loan.getReturnDate());
+            }
+        }
     }
 }
 

@@ -60,4 +60,24 @@ public class Loan
     {
         return dueDate;
     }
+
+    /**
+     * 대출한 도서를 반환한다.
+     *
+     * @return 대출한 도서
+     */
+    public Book getBook()
+    {
+        return book;
+    }
+
+    /**
+     * 실제 반납일을 반환한다.
+     *
+     * @return 실제 반납일, 아직 반납하지 않았으면 null
+     */
+    public LocalDate getReturnDate()
+    {
+        return returnDate;
+    }
 }
