@@ -69,6 +69,7 @@ public class MenuPanel extends JPanel implements ActionListener
         registerButton.addActionListener(this);
         loanViewButton.addActionListener(this);
         recordButton.addActionListener(this);
+        extendButton.addActionListener(this);
     }
 
     /**
@@ -90,6 +91,8 @@ public class MenuPanel extends JPanel implements ActionListener
             myFrame.showLoanViewPanel();
         } else if (src == recordButton) {
             myFrame.showRecordPanel();
+        } else if (src == extendButton) {
+            myFrame.showExtendPanel();
         }
     }
 }

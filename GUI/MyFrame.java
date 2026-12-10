@@ -20,6 +20,7 @@ public class MyFrame extends JFrame implements ActionListener
     private RegisterPanel registerPanel;
     private LoanViewPanel loanViewPanel;
     private RecordPanel recordPanel;
+    private ExtendPanel extendPanel;
     private JButton homeButton;
 
     /**
@@ -40,6 +41,7 @@ public class MyFrame extends JFrame implements ActionListener
         registerPanel = new RegisterPanel(this,lib);
         loanViewPanel = new LoanViewPanel(this,lib);
         recordPanel = new RecordPanel(lib);
+        extendPanel = new ExtendPanel(this, lib);
 
         homeButton = new JButton("뒤로");
         homeButton.setBackground(new Color(198, 209, 231));
@@ -112,6 +114,13 @@ public class MyFrame extends JFrame implements ActionListener
         //showPanel(recordPanel);
         LoanDB.printRecords();
     }
+    /**
+     * 대출 연장 화면
+     */
+    public void showExtendPanel()
+    {
+        showPanel(extendPanel);
+    }
 
     /**
      * 뒤로 버튼과 선택한 패널을 한 화면에 배치
@@ -127,5 +136,5 @@ public class MyFrame extends JFrame implements ActionListener
         setContentPane(panel);
         setVisible(true);
     }
-    
+
 }
