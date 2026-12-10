@@ -28,24 +28,28 @@ public class ReturnPanel extends JPanel implements ActionListener
         setLayout(null);
         setBackground(new Color(198, 198, 198));
 
-        JLabel bookIDLabel = new JLabel("책 번호 (ISBN)");
-        bookIDLabel.setBounds(76, 135, 421, 25);
+        JLabel bookIDLabel = new JLabel("책 번호");
+        bookIDLabel.setLocation(76, 135);
+        bookIDLabel.setSize(421, 25);
         add(bookIDLabel);
 
         bookIDField = new JTextField();
-        bookIDField.setBounds(76, 182, 421, 72);
+        bookIDField.setLocation(76, 182);
+        bookIDField.setSize(421, 72);
         bookIDField.setBackground(new Color(239, 242, 247));
         add(bookIDField);
 
         returnButton = new JButton("반납");
-        returnButton.setBounds(235, 282, 106, 60);
+        returnButton.setLocation(235, 282);
+        returnButton.setSize(106, 60);
         returnButton.setBackground(new Color(198, 209, 231));
         add(returnButton);
 
         resultLabel = new JLabel("");
-        resultLabel.setBounds(76, 353, 421, 25);
+        resultLabel.setLocation(76, 353);
+        resultLabel.setSize(421, 25);
         add(resultLabel);
-        
+
         returnButton.addActionListener(this);
     }
 

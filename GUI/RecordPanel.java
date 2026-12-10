@@ -34,15 +34,9 @@ public class RecordPanel extends JPanel
         //여러 줄의 글을 스크롤
         recordArea.setLineWrap(true);
         JScrollPane scrollPane = new JScrollPane(recordArea);
-        scrollPane.setBounds(16, 40, 540, 380);
+        scrollPane.setLocation(16, 40); 
+        scrollPane.setSize(540,380);
         add(scrollPane);
     }
 
-    // /**
-    // * 현재 대출과 반납 기록을 화면에 표시한다.
-    // */
-    // public void refresh()
-    // {
-    // recordArea.setText(lib.getRecords());
-    // }
 }

@@ -52,12 +52,42 @@ public class Loan
     }
 
     /**
-     * 반납 예정일을 반환한다.
+     * 반납 예정일을 반환
      *
      * @return 반납 예정일
      */
     public LocalDate getDueDate()
     {
         return dueDate;
+    }
+
+    /**
+     * 대출한 도서를 반환
+     *
+     * @return 대출한 도서
+     */
+    public Book getBook()
+    {
+        return book;
+    }
+
+    /**
+     * 실제 반납일을 반환
+     *
+     * @return 실제 반납일, 아직 반납하지 않았으면 null
+     */
+    public LocalDate getReturnDate()
+    {
+        return returnDate;
+    }
+
+    /**
+     * 현재 반납 예정일 연장
+     *
+     * @param  days  추가로 연장할 일수
+     */
+    public void extendDueDate(int days)
+    {
+        dueDate = dueDate.plusDays(days);
     }
 }

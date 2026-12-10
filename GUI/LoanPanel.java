@@ -29,36 +29,43 @@ public class LoanPanel extends JPanel implements ActionListener
     {
         this.lib = lib;
         setLayout(null);
-        setBackground(new Color(198, 198, 198));
+        setBackground(new Color(198, 198, 198)); //11장 52쪽 예제11-15
 
         JLabel userIDLabel = new JLabel("학번");
-        userIDLabel.setBounds(89, 90, 404, 25);
+        userIDLabel.setLocation(89, 90);
+        userIDLabel.setSize(404, 25);
         add(userIDLabel);
 
         userIDField = new JTextField();
-        userIDField.setBounds(89, 120, 404, 69);
+        userIDField.setLocation(89, 120);
+        userIDField.setSize(404, 69);
         userIDField.setBackground(new Color(239, 242, 247));
         add(userIDField);
 
-        JLabel bookIDLabel = new JLabel("책 번호 (ISBN)");
-        bookIDLabel.setBounds(88, 210, 404, 25);
+        JLabel bookIDLabel = new JLabel("책 번호");
+        bookIDLabel.setLocation(88, 210);
+        bookIDLabel.setSize(404, 25);
         add(bookIDLabel);
 
         bookIDField = new JTextField();
-        bookIDField.setBounds(88, 240, 404, 69);
+        bookIDField.setLocation(88, 240);
+        bookIDField.setSize(404, 69);
         bookIDField.setBackground(new Color(239, 242, 247));
         add(bookIDField);
 
         loanCountLabel = new JLabel("현재 대출 권수 -/3");
-        loanCountLabel.setBounds(88, 350, 292, 24);
+        loanCountLabel.setLocation(88, 350);
+        loanCountLabel.setSize(292, 24);
         add(loanCountLabel);
 
         resultLabel = new JLabel("");
-        resultLabel.setBounds(88, 380, 292, 24);
+        resultLabel.setLocation(88, 380);
+        resultLabel.setSize(292, 24);
         add(resultLabel);
 
         loanButton = new JButton("대출");
-        loanButton.setBounds(390, 345, 102, 58);
+        loanButton.setLocation(390, 345);
+        loanButton.setSize(102, 58);
         loanButton.setBackground(new Color(198, 209, 231));
         add(loanButton);
 

@@ -44,7 +44,8 @@ public class LoanViewPanel extends JPanel implements ActionListener
         add(forLoanButton);
 
         onLoanButton = new JButton("대출 중인 도서 목록");
-        onLoanButton.setBounds(306, 165, 196, 99);
+        onLoanButton.setLocation(306, 165); 
+        onLoanButton.setSize(196,99);
         onLoanButton.setBackground(buttonColor);
         add(onLoanButton);
 
@@ -53,13 +54,15 @@ public class LoanViewPanel extends JPanel implements ActionListener
         listPanel.setBackground(panelColor);
 
         backButton = new JButton("뒤로");
-        backButton.setBounds(18, 12, 60, 34);
+        backButton.setLocation(18, 12); 
+        backButton.setSize(60,34);
         backButton.setBackground(Color.LIGHT_GRAY);
         listPanel.add(backButton);
 
         titleLabel = new JLabel("");
         add(titleLabel, BorderLayout.CENTER);
-        titleLabel.setBounds(16, 60, 540, 27);
+        titleLabel.setLocation(16, 60); 
+        titleLabel.setSize(540,27);
         listPanel.add(titleLabel);
 
         listArea = new JTextArea();
@@ -68,7 +71,8 @@ public class LoanViewPanel extends JPanel implements ActionListener
 
         listArea.setLineWrap(true);
         JScrollPane scrollPane = new JScrollPane(listArea);
-        scrollPane.setBounds(16, 94, 540, 337);
+        scrollPane.setLocation(16, 94); 
+        scrollPane.setSize(540,337);
         listPanel.add(scrollPane);
 
         forLoanButton.addActionListener(this);

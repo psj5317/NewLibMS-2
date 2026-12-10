@@ -41,23 +41,28 @@ public class MenuPanel extends JPanel implements ActionListener
         loanViewButton = new JButton("대출현황조회");
         recordButton = new JButton("기록");
 
-        borrowButton.setBounds(66, 33, 196, 99);
-        returnButton.setBounds(306, 33, 196, 99);
+        borrowButton.setLocation(66, 33);
+        borrowButton.setSize(196, 99);
+        returnButton.setLocation(306, 33);
+        returnButton.setSize(196, 99);
 
-        registerButton.setBounds(66, 171, 196, 99);
-        extendButton.setBounds(306, 171, 196, 99);
+        registerButton.setLocation(66, 171);
+        registerButton.setSize(196, 99);
+        extendButton.setLocation(306, 171);
+        extendButton.setSize(196, 99);
 
-        loanViewButton.setBounds(66, 309, 196, 99);
-        recordButton.setBounds(306, 309, 196, 99);
+        loanViewButton.setLocation(66, 309);
+        loanViewButton.setSize(196, 99);
+        recordButton.setLocation(306, 309);
+        recordButton.setSize(196, 99);
 
         JButton[] buttons = {
             borrowButton, returnButton,
             registerButton, extendButton,
-            loanViewButton, recordButton
-        };
+            loanViewButton, recordButton};
 
         for (int i = 0; i < buttons.length; i++) {
-            buttons[i].setBackground(new Color(198, 209, 231));
+            buttons[i].setBackground(new Color(200, 200, 230));
             buttons[i].setForeground(Color.BLACK);
 
             buttons[i].setBorderPainted(false); 
@@ -69,6 +74,7 @@ public class MenuPanel extends JPanel implements ActionListener
         registerButton.addActionListener(this);
         loanViewButton.addActionListener(this);
         recordButton.addActionListener(this);
+        extendButton.addActionListener(this);
     }
 
     /**
@@ -90,6 +96,8 @@ public class MenuPanel extends JPanel implements ActionListener
             myFrame.showLoanViewPanel();
         } else if (src == recordButton) {
             myFrame.showRecordPanel();
+        } else if (src == extendButton) {
+            myFrame.showExtendPanel();
         }
     }
 }
