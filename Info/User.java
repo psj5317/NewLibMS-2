@@ -82,7 +82,6 @@ public class User
      */
     public List<Loan> getLoans()
     {
-        // 7장 58쪽: List<Integer> 선언 방식
         return loanDB;
     }
 }
