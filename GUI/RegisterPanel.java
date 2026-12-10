@@ -8,7 +8,7 @@ import App.NewLibMS;
 /**
  * 이용자 등록과 책 등록 화면을 구성하는 클래스
  *
- * @author (202230228 이지헌)
+ * @author (2022320010 임연택, 2022320028 이지헌, 2023320012 강성하, 2023320010 박성준)
  * @version (2026.12.09)
  */
 public class RegisterPanel extends JPanel implements ActionListener

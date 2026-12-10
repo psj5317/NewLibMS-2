@@ -8,7 +8,7 @@ import App.NewLibMS;
 /**
  * 도서 번호와 학번을 입력받아 대출을 처리하는 패널
  *
- * @author (202230228 이지헌)
+ * @author (2022320010 임연택, 2022320028 이지헌, 2023320012 강성하, 2023320010 박성준)
  * @version (2026.12.09)
  */
 public class LoanPanel extends JPanel implements ActionListener
@@ -18,7 +18,7 @@ public class LoanPanel extends JPanel implements ActionListener
     private JTextField userIDField;
     private JLabel loanCountLabel;
     private JLabel resultLabel;
-    private JButton loanButton;
+    private JButton loanButton; 
 
     /**
      * LoanPanel 클래스의 객체 생성자.

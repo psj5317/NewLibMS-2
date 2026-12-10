@@ -8,7 +8,7 @@ import App.NewLibMS;
 /**
  * 도서 번호를 입력받아 반납을 처리하는 패널
  *
- * @author (202230228 이지헌)
+ * @author (2022320010 임연택, 2022320028 이지헌, 2023320012 강성하, 2023320010 박성준)
  * @version (2026.12.09)
  */
 public class ReturnPanel extends JPanel implements ActionListener
@@ -24,6 +24,7 @@ public class ReturnPanel extends JPanel implements ActionListener
      */
     public ReturnPanel(NewLibMS lib)
     {
+        this.lib = lib;
         setLayout(null);
         setBackground(new Color(198, 198, 198));
 

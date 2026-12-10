@@ -7,7 +7,7 @@ import App.NewLibMS;
 /**
  * 대출과 반납 기록을 표시하는 패널
  *
- * @author (202230228 이지헌)
+ * @author (2022320010 임연택, 2022320028 이지헌, 2023320012 강성하, 2023320010 박성준)
  * @version (2026.12.09)
  */
 public class RecordPanel extends JPanel
