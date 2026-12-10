@@ -28,7 +28,7 @@ public class ReturnPanel extends JPanel implements ActionListener
         setLayout(null);
         setBackground(new Color(198, 198, 198));
 
-        JLabel bookIDLabel = new JLabel("책 번호 (ISBN)");
+        JLabel bookIDLabel = new JLabel("책 번호");
         bookIDLabel.setBounds(76, 135, 421, 25);
         add(bookIDLabel);
 

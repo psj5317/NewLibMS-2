@@ -29,7 +29,7 @@ public class NewLibMS{
     /**
      * 책 한 권을 대출한다.
      *
-     * @param  bookID  대출할 도서의 ISBN
+     * @param  bookID  대출할 도서의 책 ID
      * @param  userID  이용자의 학번
      * @return 대출 성공 또는 실패를 알리는 메시지
      */
