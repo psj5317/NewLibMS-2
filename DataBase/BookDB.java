@@ -7,7 +7,7 @@ import Info.*;
  * @author (2022320010 임연택, 2022320028 이지헌, 2023320012 강성하, 2023320010 박성준)
  * @version (2026.12.09)
  */
-public class BookDB//TreeSet사용위해 Comparable 인터페이스 구현 
+public class BookDB 
 {
     private TreeSet<Book> bookDB;
 

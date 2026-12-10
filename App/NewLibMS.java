@@ -15,8 +15,8 @@ public class NewLibMS{
     private UserDB userDB;
     private LoanDB loanDB;
 
-    private static final int MAX_LOAN = 3;
-    private static final int LOAN_DAYS = 14;
+    private final int MAX_LOAN = 3;
+    private final int LOAN_DAYS = 14;
 
     /**
      * NewLibMS 클래스의 객체 생성자.
