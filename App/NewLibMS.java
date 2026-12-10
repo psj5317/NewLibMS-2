@@ -169,7 +169,6 @@ public class NewLibMS{
      */
     public String extendLoan(String userID, String bookID, List<Loan> list)
     {
-        // PBL NewLibMS.borrowBook(): UserDB에서 학번 검색
         User user = userDB.search(userID);
 
         if (user == null) {
@@ -180,13 +179,10 @@ public class NewLibMS{
             return "현재 대출 중인 도서가 없습니다.";
         }
 
-        // 7장_Revision.pdf 58쪽: List 타입 사용
-        // PBL BookDB.search(): 향상된 for문으로 목록 순회
         for (Loan loan : user.getLoans()) {
             if (bookID == null) {
-                list.add(loan); // 7장_Revision.pdf 26~27쪽: add()로 항목 추가
+                list.add(loan); 
             } else if (loan.getBook().getBookID().equals(bookID)) {
-                // 6장.pdf 28쪽: equals()로 책 번호 문자열 비교
                 loan.extendDueDate(7);
                 return "연장 완료. 반납 예정일: " + loan.getDueDate();
             }
