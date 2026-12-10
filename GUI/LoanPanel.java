@@ -29,7 +29,7 @@ public class LoanPanel extends JPanel implements ActionListener
     {
         this.lib = lib;
         setLayout(null);
-        setBackground(new Color(198, 198, 198));
+        setBackground(new Color(198, 198, 198)); //11장 52쪽 예제11-15
 
         JLabel userIDLabel = new JLabel("학번");
         userIDLabel.setBounds(89, 90, 404, 25);
