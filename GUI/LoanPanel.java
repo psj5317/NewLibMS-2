@@ -40,7 +40,7 @@ public class LoanPanel extends JPanel implements ActionListener
         userIDField.setBackground(new Color(239, 242, 247));
         add(userIDField);
 
-        JLabel bookIDLabel = new JLabel("책 번호 (ISBN)");
+        JLabel bookIDLabel = new JLabel("책 번호");
         bookIDLabel.setBounds(88, 210, 404, 25);
         add(bookIDLabel);
 

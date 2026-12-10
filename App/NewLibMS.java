@@ -71,24 +71,20 @@ public class NewLibMS{
     /**
      * 새 도서를 등록한다.
      *
-     * @param  bookID  등록할 도서의 ISBN
+     * @param  bookID  등록할 도서의 고유 ID
      * @param  title   도서 제목
      * @param  author  도서 저자
      * @return 도서 등록 성공 또는 실패를 알리는 메시지
      */
-    public String registerNewBook(String bookID, String title, String author)
+     public String registerNewBook(String title, String author)
     {
-        if (bookID.trim().isEmpty() || title.trim().isEmpty()
-        || author.trim().isEmpty()) {
-            return "도서 ID, 제목, 저자를 모두 입력하세요.";
+        if (title.trim().isEmpty() || author.trim().isEmpty()) {
+            return "제목과 저자를 모두 입력하세요.";
         }
 
-        if (bookDB.search(bookID) != null) {
-            return "이미 등록된 도서입니다.";
-        }
-
+        String bookID = bookDB.generateBookID();
         bookDB.save(new Book(bookID, title, author));
-        return "도서 등록이 완료되었습니다.";
+        return "도서 등록이 완료되었습니다. (도서 ID: " + bookID + ")";
     }
 
     /**
@@ -115,7 +111,7 @@ public class NewLibMS{
     /**
      * 대출 중인 도서를 반납한다.
      *
-     * @param  bookID  반납할 도서의 ISBN
+     * @param  bookID  반납할 도서의 책 ID
      * @return 반납 성공 또는 실패를 알리는 메시지
      */
     public String returnBook(String bookID)

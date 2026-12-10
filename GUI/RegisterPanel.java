@@ -32,7 +32,6 @@ public class RegisterPanel extends JPanel implements ActionListener
     // 책 등록 화면
     private JTextField nameField;
     private JTextField userIDField;
-    private JTextField bookIDField;
     private JTextField titleField;
     private JTextField authorField;
 
@@ -112,15 +111,6 @@ public class RegisterPanel extends JPanel implements ActionListener
         bookBackButton.setBackground(buttonColor);
         bookPanel.add(bookBackButton);
 
-        JLabel bookIDLabel = new JLabel("책 ID (ISBN)");
-        bookIDLabel.setBounds(76, 57, 420, 24);
-        bookPanel.add(bookIDLabel);
-
-        bookIDField = new JTextField();
-        bookIDField.setBounds(76, 83, 420, 58);
-        bookIDField.setBackground(fieldColor);
-        bookPanel.add(bookIDField);
-
         JLabel titleLabel = new JLabel("책 이름");
         titleLabel.setBounds(76, 158, 420, 24);
         bookPanel.add(titleLabel);
@@ -163,7 +153,6 @@ public class RegisterPanel extends JPanel implements ActionListener
     {
         nameField.setText("");
         userIDField.setText("");
-        bookIDField.setText("");
         titleField.setText("");
         authorField.setText("");
         userResultLabel.setText("");
@@ -202,10 +191,9 @@ public class RegisterPanel extends JPanel implements ActionListener
             userResultLabel.setText(lib.registerNewBorrower(userID, name));
         } else if (src == bookRegisterButton) {
             // PBL App/NewLibMS.java: 기존 도서 등록 메소드 호출
-            String bookID = bookIDField.getText();
             String title = titleField.getText();
             String author = authorField.getText();
-            bookResultLabel.setText(lib.registerNewBook(bookID, title, author));
+            bookResultLabel.setText(lib.registerNewBook(title, author));
         }
     }
 }
