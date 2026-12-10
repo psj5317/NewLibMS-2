@@ -64,7 +64,7 @@ public class User
     {
         return userID;
     }
-        
+
     /**
      * 현재 대출 중인 책의 수를 반환
      *
@@ -74,4 +74,15 @@ public class User
     {  
         return loanDB.size();
     } 
+
+    /**
+     * 이용자가 현재 대출 중인 책 목록을 반환
+     *
+     * @return 현재 대출 목록
+     */
+    public List<Loan> getLoans()
+    {
+        // 7장 58쪽: List<Integer> 선언 방식
+        return loanDB;
+    }
 }
